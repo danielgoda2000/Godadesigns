@@ -579,7 +579,7 @@ img {
     font-weight: normal !important;
     text-shadow: none !important;
     filter: none !important;
-    margin-top: -60px !important;
+    margin-top: -46px !important;
     margin-bottom: 10px;
     line-height: 0.95;
 }
@@ -605,17 +605,17 @@ img {
     font-weight: 700;
     letter-spacing: 2px;
     margin-bottom: 40px;
-    margin-top: -18px;
+    margin-top: -10px;
     font-size: 25px;
 }
 
 .faq-section .section-subtitle {
-    transform: translate(110px, -28px); /* Ajusta los números a tu gusto */
+    transform: translate(110px, -10px); /* Ajusta los números a tu gusto */
 }
 
 @media (max-width: 768px) {
     .faq-section .section-subtitle {
-        transform: translate(170px, -20px); 
+        transform: translate(170px, -4px); 
         font-size: 20px;
         max-width: 50%;
     }
@@ -1095,7 +1095,7 @@ html {
 
 .quien-soy-info {
     flex: 1.8;
-    margin-top: 18%;
+    margin-top: 20%;
     transform: translate(-10px);
 }
 
@@ -1176,7 +1176,7 @@ html {
     /* 1. CAMBIAR EL ORDEN: Texto arriba, Imagen abajo */
     .quien-soy-info {
         
-        margin-top: 115px;
+        margin-top: 132px;
         transform: none !important;
         order: 1; /* Pone el Título, Texto y Botones en la parte SUPERIOR */
     }
@@ -1405,7 +1405,7 @@ html {
 }
 
 .precios-section .section-subtitle {
-    margin-top: -28px;
+    margin-top: -12px;
 }
 
 .precios-accordion {
@@ -1610,6 +1610,7 @@ html {
    ========================================================================== */
 .contacto-section {
     padding: 80px 5%;
+    background-color: #ffffff;
 }
 
 .contacto-card {
@@ -1940,7 +1941,7 @@ html {
 
     .quien-soy-info {
         order: 1;
-        margin-top: 175px;
+        margin-top: 190px;
         transform: none !important;
     }
 
@@ -2029,7 +2030,7 @@ html {
     }
 
     .faq-section .section-subtitle {
-        transform: translate(0, -18px);
+        transform: translate(0, -4px);
         max-width: 100%;
     }
 
