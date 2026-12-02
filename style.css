@@ -3,6 +3,16 @@
    HOJA DE ESTILOS CSS - PORTAFOLIO URBANO / GRAFFITI
    ========================================================================== */
 
+/* FUENTE PARA CELULAR Y PC (sube NuttyNoisses.woff2 / .ttf a una carpeta fonts/) */
+@font-face {
+    font-family: 'Nutty Noisses';
+    src: url('fonts/NuttyNoisses.woff2') format('woff2'),
+         url('fonts/NuttyNoisses.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* 1. RESET Y VARIABLES GLOBALES */
 * {
     margin: 0;
@@ -29,14 +39,20 @@
 html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    background-color: var(--color#32332d);
+    background-color: #32332d;
     color: var(--color-white);
     font-family: var(--font-body);
     line-height: 1.6;
     overflow-x: clip;
+    width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 img {
@@ -564,6 +580,8 @@ img {
     text-shadow: none !important;
     filter: none !important;
     margin-top: -60px !important;
+    margin-bottom: 10px;
+    line-height: 0.95;
 }
 
 .graffiti-title {
@@ -587,17 +605,17 @@ img {
     font-weight: 700;
     letter-spacing: 2px;
     margin-bottom: 40px;
-    margin-top: -48px;
+    margin-top: -18px;
     font-size: 25px;
 }
 
 .faq-section .section-subtitle {
-    transform: translate(110px, -15px); /* Ajusta los números a tu gusto */
+    transform: translate(110px, -28px); /* Ajusta los números a tu gusto */
 }
 
 @media (max-width: 768px) {
     .faq-section .section-subtitle {
-        transform: translate(170px, -8px); 
+        transform: translate(170px, -20px); 
         font-size: 20px;
         max-width: 50%;
     }
@@ -749,7 +767,7 @@ img {
    7. PORTAFOLIO & GALERÍA
    ========================================================================== */
 .portafolio-section {
-    padding: 80px 5%;
+    padding: 95px 5% 80px;
     background: linear-gradient(to bottom, #1F0044 0%, #390466 50%, #53088E 100%) !important;
     position: relative;
     overflow: hidden;
@@ -783,7 +801,8 @@ img {
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 24px;
+    align-items: stretch;
 }
 
 .item-large {
@@ -796,6 +815,8 @@ img {
     display: block;
     color: inherit;
     height: 100%;
+    border-radius: 15px;
+    overflow: hidden;
 }
 
 .img-placeholder {
@@ -843,7 +864,9 @@ img {
 /* 2. Hacemos que el video ocupe todo el recuadro sin deformarse */
 .portfolio-video {
     width: 100%;
-    height: 68%;
+    height: 100%;
+    min-height: 300px;
+    max-height: 300px;
     object-fit: cover; /* Funciona exacto como background-size: cover */
     display: block;
     object-position: center 10%;
@@ -852,9 +875,7 @@ img {
 
 /* RESTO DE TU CSS */
 .galeria-section {
-    padding: 40px 5% 80px;
-    background-color: #32332d;
-    padding: 40px 5% 80px;
+    padding: 50px 5% 80px;
     background-color: #32332d; /* Funciona como color de respaldo mientras carga la imagen */
     
     /* Imagen de fondo */
@@ -870,8 +891,8 @@ img {
     font-weight: 700;
     letter-spacing: 2px;
     font-size: 25px;
-    margin-top: -10px;
-    margin-bottom: 40px;
+    margin-top: 0;
+    margin-bottom: 35px;
 }
 
 /* brosor de texto */
@@ -881,22 +902,24 @@ img {
 }
 
 .galeria-grid {
-    max-width: 2000px;
+    max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
 }
 
 .galeria-grid .galeria-box {
     width: 100%;
     height: auto;           /* Anulamos los 300px fijos si venían de .img-placeholder */
+    min-height: 0;
     aspect-ratio: 1 / 1;    /* Fuerza la proporción 1:1 (cuadrado perfecto) */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     border-radius: 15px;    /* Mantiene las esquinas redondeadas */
     overflow: hidden;
+    display: block;
 }
 
 .img-gal-1 { background-image: url(img/Colombia\ Condor\ img4.jpg); }
@@ -913,11 +936,17 @@ img {
 
 /* Estilos solo para celulares video (menos de 768px) */
 @media (max-width: 768px) {
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
     
     /* Afecta únicamente al video con la clase .portfolio-video */
     .portfolio-video {
         width: 100%;
         height: auto;
+        min-height: 0;
+        max-height: none;
         aspect-ratio: 1 / 1; /* Lo fuerza a ser un cuadrado perfecto (1:1) */
         object-fit: cover;
         object-position: center 20%; /* Mantiene la toma que configuraste */
@@ -979,7 +1008,7 @@ html {
     position: absolute;
     
     /* 1. POSICIÓN (Ajusta la ubicación en la pantalla) */
-    top: 270px;                 /* Sube o baja el recuadro */
+    top: 250px;                 /* Sube o baja el recuadro */
     left: 55%;                  /* Desplaza horizontalmente */
     transform: translateX(-50%);
     
@@ -1009,7 +1038,7 @@ html {
     position: absolute;
     
     /* 1. POSICIÓN (Ajusta la ubicación) */
-    top: 180px;                        /* Distancia desde arriba */
+    top: 165px;                        /* Distancia desde arriba */
     left: 50%;
     transform: translateX(-25%);      /* Centra la imagen */
     
@@ -1066,7 +1095,7 @@ html {
 
 .quien-soy-info {
     flex: 1.8;
-    margin-top: 25%;
+    margin-top: 18%;
     transform: translate(-10px);
 }
 
@@ -1084,7 +1113,7 @@ html {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
-    margin-top: 25px;
+    margin-top: 22px;
 }
 
 .social-btn {
@@ -1107,7 +1136,7 @@ html {
 .quien-soy-section::before {
     content: '';
     position: absolute;
-    top: 150px;
+    top: 140px;
     left: 50%;
     transform: translateX(-50%);    /* Centra la imagen perfectamente */
     
@@ -1140,14 +1169,14 @@ html {
     .quien-soy-recuadro {
         width: 96%;
         height: 900px;
-        top: 120px;
+        top: 110px;
         left: 50%;
     }
 
     /* 1. CAMBIAR EL ORDEN: Texto arriba, Imagen abajo */
     .quien-soy-info {
         
-        margin-top: 150px;
+        margin-top: 115px;
         transform: none !important;
         order: 1; /* Pone el Título, Texto y Botones en la parte SUPERIOR */
     }
@@ -1184,7 +1213,7 @@ html {
 
     /* 3. BANNER DE FONDO */
     .quien-soy-section::before {
-        top: 40px;                
+        top: 35px;                
         height: 250px;              
         background-size: 250% auto; 
         background-position: center top;
@@ -1196,7 +1225,7 @@ html {
         transform: translateX(-50%);
         width: 360px;        
         height: 100px;       
-        top: 65px;           
+        top: 55px;           
     }
 }
 
@@ -1373,6 +1402,10 @@ html {
 .precios-section .precios-accordion {
     position: relative;
     z-index: 2;
+}
+
+.precios-section .section-subtitle {
+    margin-top: -28px;
 }
 
 .precios-accordion {
@@ -1732,6 +1765,9 @@ html {
         width: 100%;
         background-color: rgba(18, 11, 24, 0.95);
         flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
         padding: 20px;
         gap: 15px;
         display: none;
@@ -1740,6 +1776,9 @@ html {
 
     .nav-links.active {
         display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
     }
 
     /* Hero móvil */
@@ -1901,7 +1940,7 @@ html {
 
     .quien-soy-info {
         order: 1;
-        margin-top: 210px;
+        margin-top: 175px;
         transform: none !important;
     }
 
@@ -1990,7 +2029,7 @@ html {
     }
 
     .faq-section .section-subtitle {
-        transform: translate(0, -8px);
+        transform: translate(0, -18px);
         max-width: 100%;
     }
 
