@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseñador Gráfico | Portafolio</title>
+    <!-- Google Fonts para emular estilo graffiti / display moderno y cuerpo limpio -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:ital,wght@0,300;0,400;0,600;0,800;1,400&family=Rubik+Glitch&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cotizacion-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 99999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .cotizacion-modal-overlay.active {
+            display: flex;
+        }
+
+        .cotizacion-modal-box {
+            background-color: #242521;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 620px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 28px;
+            position: relative;
+            color: #ffffff;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            box-sizing: border-box;
+        }
+
+        .cotizacion-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #cccccc;
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .cotizacion-close:hover {
+            color: #ffffff;
+        }
+
+        .cotizacion-badge {
+            display: inline-block;
+            background: rgba(128, 43, 238, 0.25);
+            color: #c79bff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+        }
+
+        .cotizacion-header h3 {
+            margin: 0 0 12px 0;
+            font-size: 22px;
+            font-weight: 550;
+            color: #ffffff;
+        }
+
+        .cotizacion-progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #32332d;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .cotizacion-progress-fill {
+            height: 100%;
+            width: 33.33%;
+            background: #802BEE;
+            transition: width 0.3s ease;
+        }
+
+        .cotizacion-step {
+            display: none;
+        }
+
+        .cotizacion-step.active {
+            display: block;
+        }
+
+        .step-title {
+            font-size: 17px;
+            font-weight: 500;
+            margin: 0 0 5px 0;
+            color: #ffffff;
+        }
+
+        .step-subtitle {
+            font-size: 13px;
+            color: #bbbbbb;
+            margin: 0 0 16px 0;
+        }
+
+        .categorias-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .cat-card-wrapper {
+            background: #32332d;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            overflow: hidden;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .cat-card-wrapper.has-selection {
+            border-color: rgba(128, 43, 238, 0.65);
+            background: #2c2d28;
+        }
+
+        .cat-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #32332d;
+            padding: 12px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .cat-card-wrapper .cat-option {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+        }
+
+        .cat-option input[type="checkbox"] {
+            accent-color: #802BEE;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .subservicios-desplegable {
+            display: none;
+            padding: 0 15px 14px 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 12px;
+            background: rgba(24, 25, 22, 0.45);
+        }
+
+        .subservicios-desplegable.open {
+            display: block;
+        }
+
+        .subservicios-hint {
+            font-size: 11.5px;
+            color: #c79bff;
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+
+        .subservicios-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .subchip-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #181916;
+            border: 1px solid #484942;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #f0f0f0;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .subchip-option input[type="checkbox"] {
+            accent-color: #802BEE;
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+
+        .preguntas-scroll {
+            max-height: 50vh;
+            overflow-y: auto;
+            padding-right: 6px;
+            margin-bottom: 18px;
+        }
+
+        .bloque-preguntas {
+            background: #2c2d28;
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 3px solid #802BEE;
+        }
+
+        .bloque-preguntas h4 {
+            margin: 0 0 10px 0;
+            font-size: 15px;
+            font-weight: 500;
+            color: #d6b3ff;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #e0e0e0;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: #181916;
+            border: 1px solid #484942;
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            box-sizing: border-box;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .nota-anticipo {
+            background: rgba(128, 43, 238, 0.18);
+            border: 1px solid rgba(128, 43, 238, 0.45);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            color: #e9dcff;
+            line-height: 1.4;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .modal-actions.between {
+            justify-content: space-between;
+        }
+
+        .btn-modal-sec {
+            background: transparent;
+            border: 1px solid #666;
+            color: #eeeeee;
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .confirmacion-box {
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .check-icon {
+            width: 56px;
+            height: 56px;
+            background: #802BEE;
+            color: #ffffff;
+            font-size: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px auto;
+        }
+
+        .paquete-seleccionado-banner {
+            display: none;
+            background: rgba(128, 43, 238, 0.22);
+            border: 1px solid #802BEE;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 16px;
+            font-size: 13.5px;
+            color: #f3e8ff;
+        }
+
+        .paquete-seleccionado-banner.active {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .paquete-seleccionado-banner strong {
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 500;
+        }
+
+        .paquete-precio-tag {
+            background: #802BEE;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .cotizacion-modal-box {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="#hero">
+                <img src="img/logo.png.png" alt="Logo" class="logo-img">
+            </a>
+        </div>
+        <nav class="nav-links" id="navLinks">
+            <a href="#hero">INICIO</a>
+            <a href="#servicios">SERVICIOS</a>
+            <a href="#portafolio">PORTAFOLIO</a>
+            <a href="#quien-soy">SOBRE MÍ</a>
+            <a href="#preguntas">FAQ</a>
+            <a href="#precios">PRECIOS</a>
+            <a href="https://ko-fi.com/godagfx/shop" target="_blank" class="btn-nav-accent">SHOP KO-FI</a>
+            <a href="#contacto" class="btn-nav-primary">COTIZACIÓN</a>
+        </nav>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Abrir Menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero" class="hero-section">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1 class="hero-title">Diseñador<br><span class="highlight-purple">GRÁFICO</span></h1>
+                <img src="img/estrellas1.png" alt="Elemento" class="floating-img">
+                <p class="hero-description">
+                    Soy Goda, diseñador gráfico e ilustrador freelance, especializado en branding, identidad visual, diseño para Streaming, diseño de logos y diseños para contenido digital. Si buscas un resultado creando para destacar, estás en el lugar correcto. Vamos a crear algo increíble juntos.
+                </p>
+                <div class="hero-buttons">
+                    <a href="https://www.behance.net/gallery/243347053/PORTAFOLIO" target="_blank" class="btn btn-purple">Behance</a>
+                    <a href="https://www.instagram.com/goda.gfx/" target="_blank" class="btn btn-outline">Instagram</a>
+                </div>
+            </div>
+            <div class="hero-image-box">
+                <img src="img/foto1.png" alt="Ilustración Hero" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- CINTA DECORATIVA / DIVISOR -->
+    <div class="ticker-banner">
+        <span> GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS   &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS  &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS  &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS </span>
+    </div>
+
+    <!-- ================= SERVICIOS ================= -->
+    <section id="servicios" class="servicios-section">
+        <h2 class="section-title graffiti-title">Servicios</h2>
+        <div class="servicios-grid">
+            <div class="servicio-card">
+                <div class="card-icon"><img src="img/Recurso 6.png" alt=""></div>
+                <h3>Streaming</h3>
+                <p>Diseños únicos y animados de overlays, paneles, alertas, marco de cam, stream decorations, chat box, transición y más.</p>
+                <a href="#precios" class="btn-card" data-acordeon="0">VER MÁS</a>
+            </div>
+            <div class="servicio-card">
+                <div class="card-icon"><img src="img/Recurso 7.png" alt=""></div>
+                <h3>Emotes</h3>
+                <p>Diseño personalizado de emotes, insignias, emblemas, iconografía y stickers únicos para fortalecer tu comunidad.</p>
+                <a href="#precios" class="btn-card" data-acordeon="1">VER MÁS</a>
+            </div>
+            <div class="servicio-card">
+                <div class="card-icon"><img src="img/Recurso 8.png" alt=""></div>
+                <h3>Ilustración</h3>
+                <p>Ilustraciones personalizadas ya sea para una marca, un retrato, portada de libros, regalo especial o un proyecto personal.</p>
+                <a href="#precios" class="btn-card" data-acordeon="2">VER MÁS</a>
+            </div>
+            <div class="servicio-card">
+                <div class="card-icon"><img src="img/Recurso 5.png" alt=""></div>
+                <h3>Logos</h3>
+                <p>Logotipos, paletas de color y manuales de marca para creadores y comercios. Diseños para que tu identidad sea fácil de recordar.</p>
+                <a href="#precios" class="btn-card" data-acordeon="3">VER MÁS</a>
+            </div>
+            <div class="servicio-card">
+                <div class="card-icon"><img src="img/Recurso 10.png" alt=""></div>
+                <h3>Social media</h3>
+                <p>Diseños atractivos y funcionales para redes sociales que impulsa tu presencia digital. Banners, flayer, carruseles, historias y más.</p>
+                <a href="#precios" class="btn-card" data-acordeon="4">VER MÁS</a>
+            </div>
+            <div class="servicio-card">
+                <div class="card-icon"><img src="img/Recurso 9.png" alt=""></div>
+                <h3>Branding</h3>
+                <p>Construye una identidad visual sólida, coherente y memorable para tu marca.</p>
+                <a href="#precios" class="btn-card" data-acordeon="5">VER MÁS</a>
+            </div>
+        </div>
+        <div class="center-btn">
+            <a href="#precios" class="btn btn-pink">TODOS LOS SERVICIOS</a>
+        </div>
+    </section>
+
+    <!-- BANNER CAUTION -->
+    <div class="tape-container">
+        <div class="tape-banner tape-back">
+            <span>GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS</span>
+        </div>
+        <div class="tape-banner">
+            <span>GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS</span>
+        </div>
+    </div>
+
+    <!-- ================= PORTAFOLIO ================= -->
+    <section id="portafolio" class="portafolio-section">
+        <h2 class="section-title graffiti-title">Portafolio</h2>
+        <p class="section-subtitle">DISEÑO GRÁFICO</p>
+        <div class="portfolio-grid">
+            <a href="https://www.behance.net/gallery/243347053/PORTAFOLIO" target="_blank" class="portfolio-item item-large">
+                <div class="img-placeholder img-port-1"></div>
+            </a>
+            <a href="https://www.behance.net/gallery/179010185/Emotes" target="_blank" class="portfolio-item">
+                <div class="img-placeholder img-port-2"></div>
+            </a>
+            <a href="https://www.behance.net/gallery/243347053/PORTAFOLIO" target="_blank" class="portfolio-item">
+                <div class="img-placeholder img-port-3"></div>
+            </a>
+            <a href="https://www.behance.net/gallery/216860387/Axia" target="_blank" class="portfolio-item">
+                <div class="img-placeholder img-port-4"></div>
+            </a>
+            <a href="https://www.behance.net/GodaDesigns" target="_blank" class="portfolio-item">
+                <div class="img-placeholder img-port-5"></div>
+            </a>
+            <a href="https://www.instagram.com/p/DCXKEUKp7fG/?img_index=1" target="_blank" class="portfolio-item">
+                <div class="img-placeholder img-port-6"></div>
+            </a>
+            <a href="https://www.behance.net/gallery/241370995/Stream-Pack-Escenas-kick" target="_blank" class="portfolio-item item-large">
+                <video autoplay loop muted playsinline class="portfolio-video">
+                    <source src="img/Empezando CarloGato.mp4" type="video/mp4">
+                </video>
+            </a>
+        </div>
+    </section>
+
+    <!-- GALERÍA DINÁMICA / ILUSTRACIÓN -->
+    <section class="galeria-section">
+        <h3 class="galeria-title">Ilustración</h3>
+        <div class="galeria-grid">
+            <a href="https://www.instagram.com/p/Dafd1_TkfIu/?img_index=1" target="_blank" rel="noopener noreferrer" class="galeria-box img-placeholder img-gal-1">
+                <span>ILUSTRACIÓN 1</span>
+            </a>
+            <a href="https://www.instagram.com/p/CSIVw7osQEm/?img_index=1" target="_blank" rel="noopener noreferrer" class="galeria-box img-placeholder img-gal-2">
+                <span>ILUSTRACIÓN 2</span>
+            </a>
+            <a href="https://www.instagram.com/p/CRU1Y4Js3S3/?img_index=1" target="_blank" rel="noopener noreferrer" class="galeria-box img-placeholder img-gal-3">
+                <span>ILUSTRACIÓN 3</span>
+            </a>
+            <a href="https://www.instagram.com/p/C4B1KhfOw0M/" target="_blank" rel="noopener noreferrer" class="galeria-box img-placeholder img-gal-4">
+                <span>ILUSTRACIÓN 4</span>
+            </a>
+            <a href="https://www.behance.net/gallery/226316003/Emotes-pokemon" target="_blank" rel="noopener noreferrer" class="galeria-box img-placeholder img-gal-5">
+                <span>ILUSTRACIÓN 5</span>
+            </a>
+            <a href="https://www.instagram.com/p/DAE_vhmOEr_/?img_index=1" target="_blank" rel="noopener noreferrer" class="galeria-box img-placeholder img-gal-6">
+                <span>ILUSTRACIÓN 6</span>
+            </a>
+        </div>
+        <div class="center-btn">
+            <a href="https://www.behance.net/GodaDesigns" target="_blank" rel="noopener noreferrer" class="btn btn-pink">VER MÁS ILUSTRACIONES</a>
+        </div>
+    </section>
+
+    <!-- BANNER TICKER -->
+    <div class="ticker-banner yellow-banner">
+        <span>GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS &#10022; GODA DESIGNS</span>
+    </div>
+
+    <!-- ================= QUIÉN SOY ================= -->
+    <section id="quien-soy" class="quien-soy-section">
+        <div class="quien-soy-tercera-imagen"></div>
+        <div class="quien-soy-recuadro"></div>
+        <div class="quien-soy-container">
+            <div class="quien-soy-img">
+                <img src="img/Recurso 19.png" alt="Ilustración Goda" class="bio-avatar">
+            </div>
+            <div class="quien-soy-info">
+                <h2 class="graffiti-title-lg"></h2>
+                <p>
+                    <span style="color: #F2C156;">¡Hola! Soy Goda.</span> Aunque si lo prefieres, también puedes llamarme Rodrigo Daniel, la persona detrás de cada diseño. Soy de Cartagena, <span style="color: #F2C156;">Colombia</span>, tengo <span style="color: #F2C156;">26 años</span> y me dedico al diseño gráfico y la ilustración digital. Desde pequeño me ha gustado crear, y hoy tengo la fortuna de convertir esa pasión en mi trabajo. Disfruto dar vida a las ideas y transformarlas en diseños con mucha <span style="color: #F2C156;">personalidad</span>, siempre poniendo atención a cada detalle y buscando que el resultado <span style="color: #F2C156;">cumpla al 100%</span> con las necesidades de cada proyecto.
+                </p>
+                <div class="social-links">
+                    <a href="https://www.behance.net/GodaDesigns" target="_blank" rel="noopener noreferrer" class="social-btn">Behance</a>
+                    <a href="https://www.instagram.com/goda.gfx/" target="_blank" rel="noopener noreferrer" class="social-btn">Instagram</a>
+                    <a href="https://x.com/GodaGfx" target="_blank" rel="noopener noreferrer" class="social-btn">Twitter/X</a>
+                    <a href="https://ko-fi.com/godagfx" target="_blank" rel="noopener noreferrer" class="social-btn">Ko-fi</a>
+                    <a href="https://www.tiktok.com/@goda.gfx?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="social-btn">TikTok</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PREGUNTAS FRECUENTES (ACORDEÓN) ================= -->
+    <section id="preguntas" class="faq-section">
+        <h2 class="section-title graffiti-title">Preguntas</h2>
+        <p class="section-subtitle">FRECUENTES</p>
+        <div class="accordion-container">
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>¿CÓMO ES EL PROCESO DE TRABAJO?</span>
+                    <span class="icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>Primero hablaremos sobre tu idea, objetivos, estilo y referencias. Con los detalles definidos, realizas un anticipo del 50% para comenzar.
+
+Durante el proceso recibirás bocetos y avances para revisar el diseño y solicitar las correcciones incluidas.
+
+Una vez aprobado, realizas el 50% restante y recibirás todos los archivos finales, organizados y listos para usar.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>¿CUÁNTO TIEMPO DEMORA UN PROYECTO?</span>
+                    <span class="icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>Depende de la complejidad. Un logo o emote toma entre 3 a 5 días laborables, mientras que un Stream Pack completo o proyecto de branding toma entre 1 y 2 semanas. Ten en cuenta que el tiempo también puede variar según la rapidez con la que se aprueben los avances y se envíen las correcciones.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>¿QUÉ MÉTODOS DE PAGO ACEPTO?</span>
+                    <span class="icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>Acepto transferencias locales (Nequi / Bancolombia) y pagos internacionales mediante PayPal y Wise.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>¿CUÁNTO CUESTA UN DISEÑO O PAQUETE?</span>
+                    <span class="icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>El precio depende del tipo de proyecto y de lo que necesites. Para facilitar tu elección, he preparado diferentes packs que puedes consultar en la sección Precios o haciendo clic en el botón Comisiones, donde serás redirigido a mi página de Ko-fi. Si tu proyecto requiere algo más específico o personalizado, no te preocupes. Puedes contactarme sin compromiso, contarme tu idea y te enviaré una cotización adaptada a tus necesidades. Intentaré responderte lo antes posible.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>¿CÓMO TRABAJAR JUNTOS?</span>
+                    <span class="icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>Es muy sencillo. Solo tienes que contactarme a través del formulario de la página, redes sociales o cualquiera de mis medios de contacto. Cuéntame tu idea o el servicio que necesitas y te responderé con una propuesta, tiempos de entrega y presupuesto para comenzar el proyecto.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>¿HACES DISEÑO NO RELACIONADO A GAMING?</span>
+                    <span class="icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>¡Por supuesto! Realizo identidad corporativa, publicidad impresa/digital, diseño para restaurantes, marcas de ropa y proyectos comerciales generales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PRECIOS Y PAQUETES ================= -->
+    <section id="precios" class="precios-section">
+        <h2 class="section-title graffiti-title">Precios</h2>
+        <p class="section-subtitle">DE SERVICIOS</p>
+        <div class="precios-accordion">
+            <!-- 1. STREAMING -->
+            <div class="precio-accordion-item">
+                <button class="accordion-header">
+                    <div class="header-info">
+                        <span class="accordion-title">Streaming</span>
+                        <p class="accordion-desc">Overlays, alertas, escenas, paneles y más para tu stream.</p>
+                    </div>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-wrapper">
+                    <div class="accordion-content">
+                        <div class="subcategories-bar">
+                            <button class="subcat-btn active" data-target="st-pack">Stream Pack</button>
+                            <button class="subcat-btn" data-target="st-alertas">Chat Box</button>
+                            <button class="subcat-btn" data-target="st-cam">Decoration</button>
+                            <button class="subcat-btn" data-target="st-pantallas">Alertas</button>
+                            <button class="subcat-btn" data-target="st-marcocam">Marco de Cam</button>
+                            <button class="subcat-btn" data-target="st-transicion">Transicion</button>
+                            <button class="subcat-btn" data-target="st-banner">Banner</button>
+                            <button class="subcat-btn" data-target="st-escenas">Escenas</button>
+                        </div>
+                        <div class="pricing-cards-group active" id="st-pack">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$95 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para empezar<br><br> ¿QUÉ INCLUYE?<br><br>&bull; Escena comenzando.<br>&bull; Webcam overlay.<br>&bull; Marco de chat.<br>&bull; 5 paneles personalizados.<br> <br>Revisiones: 2 <br>Tiempo de entrega: 4-6 días <br>Entregables: PNG/MP4</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$175 <span>USD</span></div>
+                                    <p class="card-desc">Recomendado<br><br> ¿QUÉ INCLUYE?<br><br> &bull; Escena comenzando.<br>&bull; Escena finalizando.<br>&bull; Webcam overlay animado.<br>&bull; Marco de chat.<br>&bull; 10 paneles personalizados.<br>&bull; Transición de escena.<br>&bull; 1 Banner.<br>&bull; 1 Alerta<br> <br>Revisiones: 4 <br>Tiempo de entrega: 7-10 días <br>Entregables: PNG/MP4/WEBM</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$270 <span>USD</span></div>
+                                    <p class="card-desc">Paquete animado<br><br> ¿QUÉ INCLUYE?<br><br> &bull; Escena comenzando.<br>&bull; Escena finalizando.<br>&bull; Escena pausa.<br>&bull; Escena intermission screen.<br>&bull; Imagen offline.<br>&bull; Webcam overlay.<br>&bull; Marco de chat.<br>&bull; Marco de de pantalla. <br>&bull; Paneles ilimitados.<br>&bull; Transición de escena.<br>&bull; 1 Banner adaptable.<br>&bull; 3 Alertas<br> <br>Revisiones: 10 <br>Tiempo de entrega: 7-10 días <br>Entregables: PNG/MP4/WEBM</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pricing-cards-group" id="st-alertas">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$25 <span>USD</span></div>
+                                    <p class="card-desc">Chat para empezar<br><br> ¿QUÉ INCLUYE?<br><br>&bull; Marco de chat personalizado.<br>&bull; Diseño adaptado a tu estilo.<br><br>Revisiones: 2 <br>Tiempo de entrega: 1-2 días <br>Entregables: PNG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$45 <span>USD</span></div>
+                                    <p class="card-desc">Recomendado<br><br> ¿QUÉ INCLUYE?<br><br> &bull; Marco de chat personalizado.<br>&bull; Más elaborado y detallado.<br>&bull; Diseño adaptado a tu estilo.<br>&bull; Animación sencilla y fluida.<br>&bull; Versión horizontal y vertical.<br> <br>Revisiones: 4 <br>Tiempo de entrega: 7-10 días <br>Entregables: PNG/MP4/WEBM</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pricing-cards-group" id="st-cam">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$30 <span>USD</span></div>
+                                    <p class="card-desc">Animación decorativa<br><br> ¿QUÉ INCLUYE?<br><br>&bull; 1 elemento animado.<br>&bull; Adaptado a tu estilo.<br><br>Revisiones: 2 <br>Tiempo de entrega: 3-7 días <br>Entregables: MP4</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$55 <span>USD</span></div>
+                                    <p class="card-desc">Recomendado<br><br> ¿QUÉ INCLUYE?<br><br>&bull; 2 elementos animados<br>&bull; Más elaborado y detallado.<br>&bull; Diseño adaptado a tu estilo.<br>&bull; Animación detallada y fluida.<br>&bull; 2 Versiones de color<br> <br>Revisiones: 3 <br>Tiempo de entrega: 7-10 días <br>Entregables: MP4/WEBM</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pricing-cards-group" id="st-pantallas">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$25 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para empezar<br><br> ¿QUÉ INCLUYE?<br><br>&bull; 2 alertas personalizadas.<br>&bull; Estilo paneles.<br>&bull; Animación básica.<br> <br>Revisiones: 2 <br>Tiempo de entrega: 4-5 días <br>Entregables: archivo .WEBM</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$45 <span>USD</span></div>
+                                    <p class="card-desc">Sistema de alertas<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 3 alertas personalizadas.<br>&bull; Diseño adaptado a tu estilo.<br>&bull; Animación detallada y fluida.<br> <br>Revisiones: 3 <br>Tiempo de entrega: 5-7 días <br>Entregables: archivo .WEBM</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$75 <span>USD</span></div>
+                                    <p class="card-desc">Paquete animado<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 4 alertas estilo ilustración.<br>&bull; 2 propuestas de bocetos.<br>&bull; Efectos sonoros (opcionales).<br>&bull; Animación de personaje.<br>&bull; Animación detallada y fluida.<br> <br>Revisiones: 6 <br>Tiempo de entrega: 7-10 días <br>Entregables: Archivo .WEBM</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pricing-cards-group" id="st-banner">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$35 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para un cambio de imagen rápido<br><br> ¿QUÉ INCLUYE?<br><br>&bull; Banner atractivo.<br>&bull; Integración de textos e imágenes.<br>&bull; Diseño adaptado a temática.<br>&bull; Jerarquía visual.<br>&bull; Retoque de imágenes.<br>&bull; Optimizado 1 plataforma.<br>&bull; Archivo en alta calidad.<br> <br>Revisiones: 2 <br>Tiempo de entrega: 3-4 días <br>Entregables: PNG/JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$65 <span>USD</span></div>
+                                    <p class="card-desc">Opción artística <br><br> ¿QUÉ INCLUYE?<br><br>&bull; Banner detallado.<br>&bull; Diseño adaptado a tu idea.<br>&bull; Composición más elaborada.<br>&bull; Retoque de imágenes.<br>&bull; Jerarquía visual trabajada.<br>&bull; 2 propuestas de bocetos.<br>&bull; Optimizado 2 plataformas.<br>&bull; Archivo en alta calidad.<br> <br>Revisiones: 3 <br>Tiempo de entrega: 6-7 días <br>Entregables: PNG/JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$85 <span>USD</span></div>
+                                    <p class="card-desc">Pack multi-plataforma completo<br><br> ¿QUÉ INCLUYE?<br><br> &bull; Banner ilustrado o gráfico.<br>&bull; Alta complejidad/detalle.<br>&bull; Composición visual avanzada.<br>&bull; Fotomontaje.<br>&bull; Retoque y tratamiento de imágenes.<br>&bull; Efectos visuales.<br>&bull; 2 propuestas de bocetos.<br>&bull; Archivo en alta calidad.<br>&bull; Optimizado para todas las plataformas.<br>&bull; Versiones sin texto.<br> <br>Revisiones: 5 <br>Tiempo de entrega: 7-8 días <br>Entregables: PNG/JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pricing-cards-group" id="st-marcocam">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$25 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para empezar<br><br> ¿QUÉ INCLUYE?<br><br>&bull; Marco de cámara estático.<br>&bull; Diseño adaptado a temática.<br>&bull; Integración básica de nombre.<br> <br>Revisiones: 2 <br>Tiempo de entrega: 2-3 días <br>Entregables: Archivo .PNG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$35 <span>USD</span></div>
+                                    <p class="card-desc">La opción más popular <br><br> ¿QUÉ INCLUYE?<br><br>&bull; Marco de cámara animado.<br>&bull; Diseño adaptado a temática.<br>&bull; Versión estática.<br> <br>Revisiones: 3 <br>Tiempo de entrega: 3-4 días <br>Entregables: .WEBM/.PNG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$60 <span>USD</span></div>
+                                    <p class="card-desc">Pack completo para streamers<br><br> ¿QUÉ INCLUYE?<br><br> &bull; Marco de cámara animado.<br>&bull; 2 Variaciones de tamaño.<br>&bull; Versiones estáticas.<br>&bull; Diseño adaptado a temática.<br>&bull; Animación detallada y fluida.<br> <br>Revisiones: 5 <br>Tiempo de entrega: 4-5 días <br>Entregables: .WEBM/.PNG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pricing-cards-group" id="st-escenas">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$45 <span>USD</span></div>
+                                    <p class="card-desc">Escenas básicas<br><br> ¿QUÉ INCLUYE?<br><br>&bull; Escena Comenzando<br>&bull; Escena offline.<br>&bull; Animación básica y fluida.<br> <br>Revisiones: 2 <br>Tiempo de entrega: 4-5 días <br>Entregables: .MP4/.JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$65 <span>USD</span></div>
+                                    <p class="card-desc">Escenas esenciales <br><br> ¿QUÉ INCLUYE?<br><br>&bull; Escena Comenzando<br>&bull; Escena en Pausa.<br>&bull; Escena offline.<br>&bull; Escenas animadas.<br>&bull; Diseño personalizado.<br> <br>Revisiones: 4 <br>Tiempo de entrega: 5-6 días <br>Entregables: .MP4/.JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$90 <span>USD</span></div>
+                                    <p class="card-desc">Identidad visual completa<br><br> ¿QUÉ INCLUYE?<br><br> &bull; Escena Comenzando<br>&bull; Escena en Pausa.<br>&bull; Escena Finalizando.<br>&bull; Escena offline.<br>&bull; Escenas animadas.<br>&bull; Efectos visuales.<br>&bull; Animaciones personalizadas para cada escena.<br> <br>Revisiones: 6 <br>Tiempo de entrega: 7-9 días <br>Entregables: .MP4/.JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pricing-cards-group" id="st-transicion">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$35 <span>USD</span></div>           
+                                    <p class="card-desc">Ideal para empezar<br><br> ¿QUÉ INCLUYE?<br><br>&bull; 1 Transición animada básica.<br>&bull; Diseño adaptado a temática.<br>&bull; Integración de tu logo.<br> <br>Revisiones: 2 <br>Tiempo de entrega: 2-3 días <br>Entregables: Archivo .WEBM</p>                                
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$55 <span>USD</span></div>
+                                    <p class="card-desc">Recomendado<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 1 Transición animada estándar.<br>&bull; Diseño adaptado a temática.<br>&bull; Animación de logo o texto.<br>&bull; Efectos visuales intermedios.<br> <br>Revisiones: 3 <br>Tiempo de entrega: 3-4 días <br>Entregables: Archivo .WEBM</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$70 <span>USD</span></div>
+                                    <p class="card-desc">Paquete completo<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 1 Transición avanzada.<br>&bull; Animación de logo o texto.<br>&bull; Diseño adaptado a temática.<br>&bull; Efectos visuales.<br>&bull; Efectos sonoros (opcionales).<br> <br>Revisiones: 5 <br>Tiempo de entrega: 5-7 días <br>Entregables: Archivo .WEBM</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. EMOTES & BADGES -->
+            <div class="precio-accordion-item">
+                <button class="accordion-header">
+                    <div class="header-info">
+                        <span class="accordion-title">Emotes & Badges</span>
+                        <p class="accordion-desc">Emotes, insignias, emblemas y stickers personalizados para tu comunidad.</p>
+                    </div>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-wrapper">
+                    <div class="accordion-content">
+                        <div class="subcategories-bar">
+                            <button class="subcat-btn active" data-target="emo-pack">Emotes</button>
+                            <button class="subcat-btn" data-target="emo-badges">Insignias</button>
+                            <button class="subcat-btn" data-target="emo-stickerss">Stickers</button>
+                        </div>
+                        <div class="pricing-cards-group active" id="emo-pack">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$75 <span>USD</span></div>
+                                    <p class="card-desc">Pack para comenzar<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 5 emotes.<br>&bull; 5 expresiones diferentes.<br>&bull; Boceto preliminar.<br>&bull; Archivos optimizados.<br> <br>Revisiones: 2 <br>Tiempo de entrega: 3-4 días <br>Entregables: Archivo .PNG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$180 <span>USD</span></div>
+                                    <p class="card-desc">Opción recomendada<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 10 emotes.<br>&bull; 10 expresiones o situaciones.<br>&bull; 3 Animados.<br>&bull; Boceto preliminar.<br>&bull; Archivos optimizados.<br> <br>Revisiones: 5 <br>Tiempo de entrega: 5-7 días <br>Entregables: Archivo .WEBM/.PNG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$275 <span>USD</span></div>
+                                    <p class="card-desc">Paquete completo<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 20 emotes.<br>&bull; 20 expresiones y situaciones.<br>&bull; 6 Animados.<br>&bull; Boceto preliminar.<br>&bull; Archivos optimizados.<br> <br>Revisiones: 5 <br>Tiempo de entrega: 7-10 días <br>Entregables: Archivo .WEBM/.PNG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pricing-cards-group" id="emo-badges">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$35 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para comenzar<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 5 insignias.<br>&bull; Diseño adaptado.<br>&bull; Boceto preliminar.<br>&bull; Archivos optimizados.<br>&bull; Variaciones básicas.<br> <br>Revisiones: 2 <br>Tiempo de entrega: 2-4 días <br>Entregables: Archivos .PNG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$47 <span>USD</span></div>
+                                    <p class="card-desc">Opción recomendada<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 10 insignias.<br>&bull; Insignas progresivas.<br>&bull; Boceto preliminar.<br>&bull; Archivos optimizados.<br> <br>Revisiones: 4 <br>Tiempo de entrega: 3-4 días <br>Entregables: Archivos .PNG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$90 <span>USD</span></div>
+                                    <p class="card-desc">Paquete completo<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 20 insignias.<br>&bull; Insignas progresivas.<br>&bull; Boceto preliminar.<br>&bull; Archivos optimizados.<br> <br>Revisiones: 5 <br>Tiempo de entrega: 7-10 días <br>Entregables: Archivos .PNG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>   
+                            </div>
+                        </div>
+                        <div class="pricing-cards-group" id="emo-stickerss">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$40 <span>USD</span></div>
+                                    <p class="card-desc">Impresión personal o merchandising<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 5 stickers.<br>&bull; Diseño basado en mascota, logo o idea.<br>&bull; Boceto preliminar.<br>&bull; Diferentes formas y composiciones.<br>&bull; Archivos en alta resolución.<br>&bull; PDF listo para imprimir.<br> <br>Revisiones: 2 <br>Tiempo de entrega: 3-4 días <br>Entregables: Archivos .PDF</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$70 <span>USD</span></div>
+                                    <p class="card-desc">Colección completa de stickers<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 10 stickers.<br>&bull; Composiciones variadas.<br>&bull; Boceto preliminar.<br>&bull; Diferentes formas y composiciones.<br>&bull; Archivos en alta resolución.<br>&bull; PDF listo para imprimir.<br> <br>Revisiones: 4 <br>Tiempo de entrega: 4-5 días <br>Entregables: Archivos .PNG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$105 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para colección grande de merchandising<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 20 stickers.<br>&bull; Mayor nivel de detalle.<br>&bull; Composiciones variadas.<br>&bull; Boceto preliminar.<br>&bull; Diferentes formas y composiciones.<br>&bull; Archivos en alta resolución.<br>&bull; PDF listo para imprimir.<br> <br>Revisiones: 5 <br>Tiempo de entrega: 7-10 días <br>Entregables: Archivos .PNG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>   
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. ILUSTRACIÓN -->
+            <div class="precio-accordion-item">
+                <button class="accordion-header">
+                    <div class="header-info">
+                        <span class="accordion-title">Ilustración</span>
+                        <p class="accordion-desc">Ilustraciones personalizadas para cualquier tipo de proyecto.</p>
+                    </div>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-wrapper">
+                    <div class="accordion-content">
+                        <div class="subcategories-bar">
+                            <button class="subcat-btn active" data-target="ilu-chibi">Retratos</button>
+                            <button class="subcat-btn" data-target="ilu-full">Cover Art</button>
+                            <button class="subcat-btn" data-target="ilu-corporativo">Personaje Corporativo</button>
+                        </div>
+                        <div class="pricing-cards-group active" id="ilu-chibi">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$35 <span>USD</span></div>
+                                    <p class="card-desc">Retratos, avatares o foto de perfil<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 1 Personaje (Busto).<br>&bull; Línea limpia (fondo plano).<br>&bull; Tamaño personalizado.<br>&bull; Archivo digital.<br>&bull; Uso personal.<br> <br>Revisiones: 2 <br>Tiempo de entrega: 2-3 días <br>Entregables: Archivos .PNG/.JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$70 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para regalos de cumpleaños, parejas o retratos detallados para cuadros o tazas<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 1 Personaje medio cuerpo (o 2 personajes en busto).<br>&bull; Línea limpia (fondo estándar).<br>&bull; Boceto preliminar.<br>&bull; Ilustración full color con sombras.<br>&bull; Tamaño personalizado.<br>&bull; Uso personal o regalo.<br> <br>Revisiones: 4 <br>Tiempo de entrega: 4-5 días <br>Entregables: Archivos .PNG/.JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$100 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para escenas complejas, cuadros o regalos especiales<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 2 personajes cuerpo completo.<br>&bull; Fondo detallado (escenario/ambiente).<br>&bull; Acabado complejo.<br>&bull; Tamaño personalizado.<br>&bull; Archivo digital.<br>&bull; 2 Bocetos preliminares.<br>&bull; Uso personal o regalo.<br> <br>Revisiones: 5 <br>Tiempo de entrega: 1 semana <br>Entregables: Archivos .PNG/.JPG/.PDF</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div> 
+                            </div>
+                        </div>
+                        <div class="pricing-cards-group" id="ilu-full">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$45 <span>USD</span></div>
+                                    <p class="card-desc">Singles y lanzamientos sencillos<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 1 Cover Art personalizado.<br>&bull; Diseño basado en tu concepto.<br>&bull; 1 personaje o elemento.<br>&bull; Fondo sencillo.<br>&bull; Nombre del artista y canción.<br>&bull; Diseño cuadrado.<br>&bull; Alta resolución.<br> <br>Revisiones: 2 <br>Tiempo de entrega: 2-3 días <br>Entregables: Archivos .PNG/.JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$85 <span>USD</span></div>
+                                    <p class="card-desc">Mayor impacto visual<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 1 Cover Art personalizado.<br>&bull; Composición más elaborada.<br>&bull; 1–2 personajes o elementos principales.<br>&bull; Fondo personalizado.<br>&bull; Ilustración, manipulación fotográfica o combinación de recursos según el proyecto.<br>&bull; Tipografía personalizada.<br>&bull; Diseño cuadrado.<br>&bull; Alta resolución.<br> <br>Revisiones: 3 <br>Tiempo de entrega: 3-4 días <br>Entregables: Archivos .PNG/.JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$145 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para lanzamientos importantes, EPs, álbumes y proyectos<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 1 Cover Art de alta complejidad.<br>&bull; Composición avanzada.<br>&bull; 3 Personajes o elementos principales.<br>&bull; Fondo más detallado.<br>&bull; 2 Bocetos preliminares.<br>&bull; Ilustración o fotomanipulación.<br>&bull; Ambientación detallada.<br>&bull; Tipografía personalizada.<br>&bull; Diseño adaptado a la identidad visual.<br>&bull; Versión principal.<br>&bull; Adaptación para redes sociales.<br>&bull; Archivos en alta resolución.<br> <br>Revisiones: 5 <br>Tiempo de entrega: 1 semana <br>Entregables: Archivos .PNG/.JPG/.PDF</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div> 
+                            </div>
+                        </div>
+                        <div class="pricing-cards-group" id="ilu-corporativo">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$55 <span>USD</span></div>
+                                    <p class="card-desc">Primera mascota corporativa<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 1 personaje / mascota.<br>&bull; Diseño basado en la identidad.<br>&bull; Diseño de cuerpo completo.<br>&bull; 1 pose principal.<br>&bull; Colores y elementos de la marca.<br>&bull; Boceto preliminar.<br>&bull; Ilustración final a color.<br> <br>Revisiones: 2 <br>Tiempo de entrega: 2-3 días <br>Entregables: Archivos .PNG/.JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$70 <span>USD</span></div>
+                                    <p class="card-desc">Mayor impacto visual<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 1 personaje / mascota.<br>&bull; Basado en identidad visual de marca.<br>&bull; Diseño de cuerpo completo.<br>&bull; 2 poses o expresiones diferentes.<br>&bull; 2 Bocetos preliminares.<br>&bull; Ilustración a color.<br>&bull; Versión positiva y negativa.<br>&bull; Alta resolución.<br> <br>Revisiones: 3 <br>Tiempo de entrega: 3-4 días <br>Entregables: Archivos .PNG/.JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$120 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para utilizarlo constantemente<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 1 personaje / mascota.<br>&bull; Basado en identidad visual de marca.<br>&bull; 4 poses y expresiones diferentes.<br>&bull; 2 Bocetos preliminares.<br>&bull; Variaciones junto al logo.<br>&bull; Ilustración a color.<br>&bull; Versión positiva y negativa.<br>&bull; Alta resolución.<br>&bull; Desarrollo del personaje.<br>&bull; Archivos editables.<br> <br>Revisiones: 5 <br>Tiempo de entrega: 1 semana <br>Entregables: Archivos .PNG/.JPG/.AI</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div> 
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. LOGOS -->
+            <div class="precio-accordion-item">
+                <button class="accordion-header">
+                    <div class="header-info">
+                        <span class="accordion-title">Logos</span>
+                        <p class="accordion-desc">Logotipos únicos y profesionales para tu marca o negocio.</p>
+                    </div>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-wrapper">
+                    <div class="accordion-content">
+                        <div class="subcategories-bar">
+                            <button class="subcat-btn active" data-target="logo-mascott">Logo</button>
+                            <button class="subcat-btn" data-target="logo-minimal">Animación de Logo</button>
+                        </div>
+                        <div class="pricing-cards-group active" id="logo-mascott">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$110 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para emprendimientos que necesitan una identidad<br><br> ¿QUÉ INCLUYE?<br><br> &bull; Concepto creativo.<br>&bull; Logo principal.<br>&bull; Variaciones de logo.<br>&bull; Versión positiva y negativa.<br>&bull; Paleta de colores.<br>&bull; Tipografías.<br>&bull; 1 Patrón.<br>&bull; 2 Iconos.<br>&bull; Manual de marca básico.<br> <br>&bull; Revisiones: 6 <br>&bull; Tiempo de entrega: 1 semana <br>&bull; Entregables: <br>Manual de marca en PDF.<br>Variaciones de logo.<br>Elementos gráficos.<br>Patrón.<br>Iconografía.<br>Tipografía.</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$195 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para identidad de marca completa<br><br> ¿QUÉ INCLUYE?<br><br> &bull; Concepto y dirección visual.<br>&bull; Logo principal.<br>&bull; Variaciones de logo.<br>&bull; Sello/Emblema.<br>&bull; Versión positiva y negativa.<br>&bull; Paleta de colores.<br>&bull; Tipografía principal.<br>&bull; Tipografía secundaria.<br>&bull; 3 diseños de post para redes.<br>&bull; 3 patrones.<br>&bull; Set de 5 iconos.<br>&bull; Tarjeta de presentación.<br>&bull; Manual de marca ampliado.<br> <br>&bull; Revisiones: 10 <br>&bull; Tiempo de entrega: 1 semana <br>&bull; Entregables: <br>Manual de marca en PDF.<br>Variaciones de logo.<br>Elementos gráficos.<br>Patrones.<br>Iconografía.<br>3 Plantillas.<br>Tipografías.</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$310 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para utilizarlo constantemente<br><br> ¿QUÉ INCLUYE?<br><br> &bull; Desarrollo completo del concepto.<br>&bull; Logo principal.<br>&bull; Sistema completo de variaciones.<br>&bull; Sello/Emblema.<br>&bull; Versión positiva y negativa.<br>&bull; Paleta de colores.<br>&bull; Tipografía principal.<br>&bull; Tipografía secundaria.<br>&bull; 4 diseños de post para redes.<br>&bull; Patrones visuales.<br>&bull; Tarjeta de presentación.<br>&bull; Set de iconos.<br>&bull; Manual de identidad visual completo.<br> <br>&bull; Revisiones: 13<br>&bull; Tiempo de entrega: 4 semanas <br>&bull; Entregables: <br>Manual de marca en PDF.<br>Variaciones de logo.<br>Elementos gráficos.<br>Patrones.<br>Iconografía.<br>4 Plantillas.<br>Tipografías.</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>                      
+                            </div>
+                        </div>
+                        <div class="pricing-cards-group" id="logo-minimal">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$35 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para quienes buscan una animación sencilla<br><br> ¿QUÉ INCLUYE?<br><br> &bull; Animación de tu logo existente.<br>&bull; Animación sencilla y fluida.<br>&bull; Entrada y salida del logo.<br>&bull; Efectos básicos de movimiento.<br>&bull; Duración de 3–5 segundos.<br>&bull; Fondo transparente.<br>&bull; Optimizado para redes.<br> <br>Revisiones: 6 <br>Tiempo de entrega: 3-4 días <br>Entregables: Formato .MP4/.WEBM.</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$65 <span>USD</span></div>
+                                    <p class="card-desc">La mejor opción para darle vida al logo<br><br> ¿QUÉ INCLUYE?<br><br> &bull; Animación personalizada.<br>&bull; Animación de elementos.<br>&bull; Entrada y salida del logo.<br>&bull; Efectos visuales.<br>&bull; Animación de 5–8 segundos.<br>&bull; Efectos de sonido.<br>&bull; Fondo transparente.<br>&bull; 2 propuestas de animación.<br>&bull; Optimizado para redes.<br> <br>Revisiones: 8 <br>Tiempo de entrega: 4-5 días <br>Entregables: Formato .MP4/.WEBM.</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$95 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para marcas, creadores y empresas<br><br> ¿QUÉ INCLUYE?<br><br> &bull; Animación avanzada.<br>&bull; Animación individual de elementos.<br>&bull; Entrada y salida del logo.<br>&bull; Efectos visuales.<br>&bull; Animación de 8–12 segundos.<br>&bull; Efectos de sonido.<br>&bull; Versión horizontal.<br>&bull; Versión vertical para Reels.<br>&bull; Fondo transparente.<br>&bull; 2 propuestas de animación.<br>&bull; Optimizado para redes.<br> <br>Revisiones: 10 <br>Tiempo de entrega: 1 semana <br>Entregables: Formato .MP4/.WEBM.</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>                      
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. SOCIAL MEDIA -->
+            <div class="precio-accordion-item">
+                <button class="accordion-header">
+                    <div class="header-info">
+                        <span class="accordion-title">Social Media</span>
+                        <p class="accordion-desc">Piezas gráficas para redes sociales que hacen destacar tu marca.</p>
+                    </div>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-wrapper">
+                    <div class="accordion-content">
+                        <div class="subcategories-bar">
+                            <button class="subcat-btn active" data-target="sm-post">Pack de Posts</button>
+                            <button class="subcat-btn" data-target="sm-banners">Edición de Video</button>
+                        </div>
+                        <div class="pricing-cards-group active" id="sm-post">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$46 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para contenido puntual.<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 5 diseños para redes.<br>&bull;  Diseño alineado a tu marca.<br>&bull; 2 Adaptaciones de formato (Ej.:Stories).<br>&bull; Aplicación de colores y tipografías.<br>&bull; Archivos en alta resolución.<br> <br>Revisiones: 5 <br>Tiempo de entrega: 2-3 días <br>Entregables: Formato .PNG/.JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$82 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para mantener activas sus redes.<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 10 diseños para redes.<br>&bull; Diseño alineado a tu marca.<br>&bull; 4 Adaptaciones de formato.<br>&bull; Aplicación de identidad.<br>&bull; Recursos gráficos complementarios.<br>&bull; Archivos en alta resolución.<br> <br>Revisiones: 10 <br>Tiempo de entrega: 4-5 días <br>Entregables: Formato .PNG/.JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$110 <span>USD</span></div>
+                                    <p class="card-desc">Presencia visual constante y profesional.<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 20 diseños para redes.<br>&bull; Diseño personalizado.<br>&bull; 8 Adaptaciones de formato.<br>&bull; Banners promocionales dentro del pack.<br>&bull; Recursos gráficos.<br>&bull; Archivos en alta resolución.<br>&bull; 2 piezas animadas.<br> <br>Revisiones: 20 <br>Tiempo de entrega: 2 semanas <br>Entregables: Formato .MP4/.PNG/.JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pricing-cards-group" id="sm-banners">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$70 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para mantener una publicación constante.<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 5 videos para redes.<br>&bull; Edición de hasta 60 segundos.<br>&bull; Subtítulos dinámicos básicos.<br>&bull; Corrección de color ligera.<br>&bull; Adaptación a formato 9:16.<br>&bull; Música de fondo.<br> <br>Revisiones: 2 por video <br>Tiempo de entrega: 3-5 días <br>Entregables: Formato .MP4/HD</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$100 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para publicar contenido constantemente sin sacrificar calidad.<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 10 Videos para redes.<br>&bull; Edición de hasta 60 segundos.<br>&bull; Subtítulos dinámicos.<br>&bull; Emojis y elementos gráficos.<br>&bull; Efectos de sonido.<br>&bull; Transiciones y zoom.<br>&bull; Integración de música.<br>&bull; Corrección de color.<br>&bull; Corrección audio.<br>&bull; Archivos en alta resolución.<br> <br>Revisiones: 2 por video <br>Tiempo de entrega: 5-6 días <br>Entregables: Formato .MP4/HD</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$155 <span>USD</span></div>
+                                    <p class="card-desc">Ideal si buscas volumen alto de contenido y una edición mucho más trabajada.<br><br> ¿QUÉ INCLUYE?<br><br> &bull; 20 Videos para redes.<br>&bull; Edición de hasta 60–90 segundos.<br>&bull; Subtítulos animados.<br>&bull; Edición adaptada a tu contenido.<br>&bull; B-roll e imágenes.<br>&bull; Recursos gráficos animados.<br>&bull; Iconos y elementos Pop-up.<br>&bull; Efectos visuales y de sonido.<br>&bull; Hook visual.<br>&bull; Corrección de color.<br>&bull; Tratamiento de audio.<br>&bull; Portada/Miniatura.<br> <br>Revisiones: Durante todo el proceso <br>Tiempo de entrega: 2 semanas <br>Entregables: Formato .MP4/HD/.JPG</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Tarjeta/Digital -->
+            <div class="precio-accordion-item">
+                <button class="accordion-header">
+                    <div class="header-info">
+                        <span class="accordion-title">Tarjeta / Digital</span>
+                        <p class="accordion-desc">Diseño de tarjetas profesionales para presentar tu información.</p>
+                    </div>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-wrapper">
+                    <div class="accordion-content">
+                        <div class="subcategories-bar">
+                            <button class="subcat-btn active" data-target="brand-full">Tarjeta/Digital</button>
+                        </div>
+                        <div class="pricing-cards-group active" id="brand-full">
+                            <div class="pricing-cards-grid">
+                                <div class="pricing-card">
+                                    <h3>Básico</h3>
+                                    <div class="card-price">$35 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para profesionales, emprendedores que necesitan una tarjeta física.<br><br> ¿QUÉ INCLUYE?<br><br> &bull; Diseño de tarjeta para impresión.<br>&bull; Diseño según identidad.<br>&bull; Nombre y cargo.<br>&bull; Datos de contacto.<br>&bull; Redes sociales.<br>&bull; Diseño a doble cara.<br>&bull; Archivo listo para impresión.<br> <br>Revisiones: 2 rondas <br>Tiempo de entrega: 3-4 días <br>Entregables: Formato .PNG/.PDF</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <span class="card-badge">Popular</span>
+                                    <h3>Estándar</h3>
+                                    <div class="card-price">$65 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para emprendedores que quieren una tarjeta física y una versión digital.<br><br> ¿QUÉ INCLUYE?<br><br> &bull; El paquete Básico.<br>&bull; Versión digital.<br>&bull; Editable en Canva.<br>&bull; Link para compartir.<br>&bull; Botones/enlaces interactivos.<br>&bull; Enlaces directos.<br>&bull; Correo electrónico.<br>&bull; Ubicación.<br>&bull; Código QR personalizado.<br> <br>Revisiones: 3 rondas <br>Tiempo de entrega: 5-6 días <br>Entregables: Formato .PDF Y ENLACE</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <h3>Premium</h3>
+                                    <div class="card-price">$110 <span>USD</span></div>
+                                    <p class="card-desc">Ideal para negocios que buscan una tarjeta de presentación moderna.<br><br> ¿QUÉ INCLUYE?<br><br> &bull; El paquete Estándar.<br>&bull; Experiencia digital.<br>&bull; Botones personalizados.<br>&bull; Todas las redes.<br>&bull; Botón de correo.<br>&bull; Botón / Google Maps.<br>&bull; Código QR.<br>&bull; Animaciones.<br>&bull; Microinteracciones.<br> <br>Revisiones: Todo el proceso <br>Tiempo de entrega: 1 semana <br>Entregables: Formato .PDF Y ENLACE</p>
+                                    <a href="#contacto" class="btn btn-pink-sm">Elegir Paquete</a>
+                                </div>
+                            </div>                   
+                        </div>            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CINTA DECORATIVA -->
+    <div class="ticker-banner yellow-banner">
+        <span>&#10022; TRABAJOS CUSTOM &bull; DISEÑOS EXCLUSIVOS &bull; ASESORÍA DIRECTA &bull; ILUSTRACIÓN &bull; SOCIAL MEDIA &#10022;</span>
+    </div>
+
+    <!-- ================= SECCIÓN CONTACTO / CUSTOM ================= -->
+    <section id="contacto" class="contacto-section">
+        <div class="contacto-card">
+            <div class="recuadro-avatar">
+                <img src="img/f9899.gif" alt="Avatar Contacto" class="img-avatar">
+            </div>
+            <div class="contacto-body">
+                <h2>¿NECESITAS ALGO PERSONALIZADO?</h2>
+                <p>Si no encuentras lo que buscas o necesitas algo específico, no te preocupes. Puedes escribirme y te haré una cotización a medida. Cuéntame qué tienes en mente y te ayudaré a definir los requerimientos exactos que necesitas para tu proyecto.</p>
+                <button type="button" id="abrirModalCotizacion" class="btn btn-purple-lg">Solicitar cotización</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="#hero">INICIO</a>
+                <a href="#servicios">SERVICIOS</a>
+                <a href="#portafolio">PORTAFOLIO</a>
+                <a href="#quien-soy">SOBRE MÍ</a>
+                <a href="#precios">PRECIOS</a>
+                <a href="#preguntas">FAQ</a>
+            </div>
+            <div class="footer-socials">
+                <a href="https://ko-fi.com/godagfx/shop" target="_blank">KO-FI</a>
+                <a href="https://www.behance.net/gallery/243347053/PORTAFOLIO" target="_blank">BEHANCE</a>
+                <a href="https://www.instagram.com/goda.gfx/">INSTAGRAM</a>
+                <a href="https://x.com/GodaGfx">TWITTER</a>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 - Todos los derechos reservados. Diseñado &amp; Desarrollado a medida.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL DE COTIZACIÓN ================= -->
+    <div id="modalCotizacion" class="cotizacion-modal-overlay">
+        <div class="cotizacion-modal-box">
+            <button type="button" id="cerrarModalCotizacion" class="cotizacion-close">&times;</button>
+            
+            <div class="cotizacion-header">
+                <span class="cotizacion-badge" id="stepIndicator">Paso 1 de 3</span>
+                <h3 id="modalTituloPrincipal">Solicitar Cotización</h3>
+                <div class="cotizacion-progress-bar">
+                    <div class="cotizacion-progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div id="bannerPaqueteElegido" class="paquete-seleccionado-banner">
+                <div>
+                    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #c79bff;">Paquete seleccionado</div>
+                    <strong id="textoPaqueteElegido"></strong>
+                </div>
+                <span class="paquete-precio-tag" id="precioPaqueteElegido"></span>
+            </div>
+
+            <form id="formCotizacion">
+                <!-- PASO 1: 6 CATEGORÍAS LIMPIAS CON DESPLEGABLE INTERNO -->
+                <div class="cotizacion-step active" data-step="1">
+                    <p class="step-title">¿Qué necesitas cotizar?</p>
+                    <p class="step-subtitle">Elige una o varias categorías y despliega si quieres afinar lo que buscas:</p>
+                    
+                    <div class="categorias-grid">
+                        <!-- 1. STREAMING -->
+                        <div class="cat-card-wrapper" data-cat-wrapper="stream">
+                            <label class="cat-option">
+                                <input type="checkbox" name="categoria" value="stream" data-label="Streaming">
+                                <span>🎮 Pack / elementos de stream</span>
+                            </label>
+                            <div class="subservicios-desplegable" data-subpanel="stream">
+                                <p class="subservicios-hint">Opcional: marca lo específico de stream (si no marcas nada, te mostraré las preguntas generales de stream)</p>
+                                <div class="subservicios-chips">
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="st-pack" data-parent="stream" data-label="Stream Pack"><span>Stream Pack</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="st-escenas" data-parent="stream" data-label="Escenas"><span>Escenas</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="st-marcocam" data-parent="stream" data-label="Marco de Cam"><span>Marco de Cam</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="st-alertas" data-parent="stream" data-label="Chat Box"><span>Chat Box</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="st-pantallas" data-parent="stream" data-label="Alertas"><span>Alertas</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="st-transicion" data-parent="stream" data-label="Transición"><span>Transición</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="st-banner" data-parent="stream" data-label="Banner"><span>Banner</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="st-cam" data-parent="stream" data-label="Decoration"><span>Decoration</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. EMOTES / INSIGNIAS / STICKERS -->
+                        <div class="cat-card-wrapper" data-cat-wrapper="emotes">
+                            <label class="cat-option">
+                                <input type="checkbox" name="categoria" value="emotes" data-label="Emotes / insignias / stickers">
+                                <span>👾 Emotes / insignias / stickers</span>
+                            </label>
+                            <div class="subservicios-desplegable" data-subpanel="emotes">
+                                <p class="subservicios-hint">Opcional: elige cuáles de este grupo te interesan</p>
+                                <div class="subservicios-chips">
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="emo-pack" data-parent="emotes" data-label="Emotes"><span>Emotes</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="emo-badges" data-parent="emotes" data-label="Insignias"><span>Insignias</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="emo-stickerss" data-parent="emotes" data-label="Stickers"><span>Stickers</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. ILUSTRACIÓN -->
+                        <div class="cat-card-wrapper" data-cat-wrapper="ilustracion">
+                            <label class="cat-option">
+                                <input type="checkbox" name="categoria" value="ilustracion" data-label="Ilustración / personaje / cover">
+                                <span>🎨 Ilustración / personaje / cover</span>
+                            </label>
+                            <div class="subservicios-desplegable" data-subpanel="ilustracion">
+                                <p class="subservicios-hint">Opcional: elige el tipo de ilustración</p>
+                                <div class="subservicios-chips">
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="ilu-chibi" data-parent="ilustracion" data-label="Retrato / Avatar"><span>Retrato / Avatar</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="ilu-full" data-parent="ilustracion" data-label="Cover Art"><span>Cover Art</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="ilu-corporativo" data-parent="ilustracion" data-label="Personaje Corporativo"><span>Personaje Corporativo</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. LOGOS -->
+                        <div class="cat-card-wrapper" data-cat-wrapper="logo">
+                            <label class="cat-option">
+                                <input type="checkbox" name="categoria" value="logo" data-label="Logo / animación de logo">
+                                <span>⚡ Logo / animación de logo</span>
+                            </label>
+                            <div class="subservicios-desplegable" data-subpanel="logo">
+                                <p class="subservicios-hint">Opcional: elige si buscas diseño, animación o ambos</p>
+                                <div class="subservicios-chips">
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="logo-mascott" data-parent="logo" data-label="Diseño de Logo"><span>Diseño de Logo</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="logo-minimal" data-parent="logo" data-label="Animación de Logo"><span>Animación de Logo</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. SOCIAL MEDIA / TARJETAS -->
+                        <div class="cat-card-wrapper" data-cat-wrapper="social">
+                            <label class="cat-option">
+                                <input type="checkbox" name="categoria" value="social" data-label="Social media / tarjetas digitales">
+                                <span>📱 Social media / tarjetas digitales</span>
+                            </label>
+                            <div class="subservicios-desplegable" data-subpanel="social">
+                                <p class="subservicios-hint">Opcional: elige qué pieza necesitas</p>
+                                <div class="subservicios-chips">
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="sm-post" data-parent="social" data-label="Pack de Posts"><span>Pack de Posts</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="sm-banners" data-parent="social" data-label="Edición de Video"><span>Edición de Video</span></label>
+                                    <label class="subchip-option"><input type="checkbox" name="subservicio" value="brand-full" data-parent="social" data-label="Tarjeta Física / Digital"><span>Tarjeta Física / Digital</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 6. OTROS (AL FINAL) -->
+                        <label class="cat-option">
+                            <input type="checkbox" name="categoria" value="otros" data-label="Otros / Proyecto diferente a los anteriores">
+                            <span>✨ Otros / Proyecto diferente a los anteriores</span>
+                        </label>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-purple-lg" id="btnNext1">Siguiente &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- PASO 2: BRIEFING ESPECÍFICO SEGÚN SERVICIO Y MODO -->
+                <div class="cotizacion-step" data-step="2">
+                    <p class="step-title">Briefing de tu proyecto</p>
+                    <p class="step-subtitle" id="subtituloPaso2">Responde solo lo que aplique a lo que elegiste:</p>
+
+                    <div class="preguntas-scroll">
+                        <!-- 1.1 STREAM PACK -->
+                        <div class="bloque-preguntas" data-cat-block="st-pack" style="display:none;">
+                            <h4>🎮 Stream Pack</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Qué elementos deseas incluir en tu pack y cuáles irían animados vs. estáticos?</label>
+                                <textarea name="pack_elementos" data-label="Elementos del Stream Pack" rows="2" placeholder="Ej: Escenas (Comenzando, Pausa, Final), webcam animada, chatbox, 6 paneles y 2 alertas..."></textarea>
+                            </div>
+                            <div class="form-group solo-paquete">
+                                <label>¿Qué textos o títulos exactos necesitas en tus escenas, alertas y paneles?</label>
+                                <textarea name="pack_textos_paquete" data-label="Textos para escenas, alertas y paneles" rows="2" placeholder="Ej: Escenas: 'Empezando pronto', 'Ya vuelvo'. Paneles: Sobre mí, Donaciones, Redes, Setup, Reglas..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Cuál es la temática, juego o vibra del canal y qué colores prefieres?</label>
+                                <input type="text" name="pack_tema" data-label="Temática y colores del Stream Pack" placeholder="Ej: Cyberpunk / Urbano oscuro con morado neón y amarillo">
+                            </div>
+                            <div class="form-group">
+                                <label>Nombre del canal, redes a mostrar y plataforma/resolución donde transmites:</label>
+                                <input type="text" name="pack_canal" data-label="Canal, redes y plataforma" placeholder="Ej: Twitch / Kick 1080p - Canal: @GodaGfx">
+                            </div>
+                        </div>
+
+                        <!-- 1.2 CHAT BOX -->
+                        <div class="bloque-preguntas" data-cat-block="st-alertas" style="display:none;">
+                            <h4>💬 Chat Box</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Lo necesitas estático o animado, y en qué orientación (horizontal, vertical o ambas)?</label>
+                                <input type="text" name="chat_tipo" data-label="Tipo y orientación del Chat Box" placeholder="Ej: Animado con versión horizontal para stream y vertical para TikTok/Reels">
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué temática, estilo visual y paleta de colores debe seguir?</label>
+                                <input type="text" name="chat_tema" data-label="Temática y colores del Chat Box" placeholder="Ej: Estilo pixel art / minimalista oscuro con bordes morados">
+                            </div>
+                            <div class="form-group">
+                                <label>¿Debe llevar el nombre de tu canal o algún detalle decorativo en el marco?</label>
+                                <input type="text" name="chat_detalles" data-label="Detalles y texto del Chat Box" placeholder="Ej: Texto 'CHAT' arriba y el ícono de mi mascota en una esquina">
+                            </div>
+                        </div>
+
+                        <!-- 1.3 STREAM DECORATION -->
+                        <div class="bloque-preguntas" data-cat-block="st-cam" style="display:none;">
+                            <h4>✨ Stream Decoration</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Cuántos elementos decorativos animados necesitas y qué función cumplirán en pantalla?</label>
+                                <input type="text" name="deco_cantidad" data-label="Cantidad y función de decoraciones" placeholder="Ej: 2 elementos animados (barra superior de metas + mascota flotante)">
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué objeto, personaje o efecto quieres animar y cuál es la temática?</label>
+                                <textarea name="deco_idea" data-label="Idea y temática de la decoración" rows="2" placeholder="Ej: Una placa estilo graffiti con mi nombre y chispas animadas alrededor..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Colores principales y textos cortos (si lleva):</label>
+                                <input type="text" name="deco_colores" data-label="Colores y texto de la decoración" placeholder="Ej: Negro, blanco y magenta - Texto: 'EN VIVO'">
+                            </div>
+                        </div>
+
+                        <!-- 1.4 ALERTAS -->
+                        <div class="bloque-preguntas" data-cat-block="st-pantallas" style="display:none;">
+                            <h4>🔔 Alertas de Stream</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Cuántas alertas necesitas y de qué estilo (paneles gráficos o ilustración de personaje)?</label>
+                                <input type="text" name="alertas_cantidad" data-label="Cantidad y estilo de alertas" placeholder="Ej: 3 alertas animadas estilo ilustración">
+                            </div>
+                            <div class="form-group">
+                                <label>¿Para qué eventos son y qué texto exacto debe aparecer en cada alerta?</label>
+                                <textarea name="alertas_eventos" data-label="Eventos y textos de las alertas" rows="2" placeholder="Ej: Nuevo Follower, Nueva Suscripción, Donación / Bits..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Cuál es la temática, acción o emoción de las alertas y qué colores prefieres?</label>
+                                <input type="text" name="alertas_tema" data-label="Temática y colores de las alertas" placeholder="Ej: Mi personaje celebrando con confeti, tonos morado y dorado">
+                            </div>
+                        </div>
+
+                        <!-- 1.5 MARCO DE CAM -->
+                        <div class="bloque-preguntas" data-cat-block="st-marcocam" style="display:none;">
+                            <h4>📷 Marco de Cámara</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Lo prefieres estático o animado, y en qué proporción (16:9 panorámico, 4:3 o 1:1 cuadrado)?</label>
+                                <input type="text" name="cam_formato" data-label="Formato y animación del Marco de Cam" placeholder="Ej: Animado en formato 16:9 con versión estática">
+                            </div>
+                            <div class="form-group solo-paquete">
+                                <label>¿Qué proporción de cámara utilizas (16:9 horizontal, 4:3 o cuadrado)?</label>
+                                <input type="text" name="cam_proporcion" data-label="Proporción de cámara" placeholder="Ej: 16:9 panorámico (y 9:16 si elegiste el paquete con 2 variaciones)">
+                            </div>
+                            <div class="form-group">
+                                <label>¿Cuál es la temática del marco, colores y qué texto o redes debe integrar?</label>
+                                <input type="text" name="cam_tema" data-label="Temática, colores y texto del Marco de Cam" placeholder="Ej: Estilo neón / industrial con mi nombre '@Goda' abajo">
+                            </div>
+                        </div>
+
+                        <!-- 1.6 TRANSICIÓN / STINGER -->
+                        <div class="bloque-preguntas" data-cat-block="st-transicion" style="display:none;">
+                            <h4>⚡ Transición / Stinger</h4>
+                            <div class="form-group">
+                                <label>¿Qué quieres que aparezca en el centro de la transición (tu logo, un texto o un ícono)?</label>
+                                <input type="text" name="trans_elemento" data-label="Elemento central de la transición" placeholder="Ej: Mi logo principal (ya lo tengo en PNG/vector) o el texto del canal">
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué estilo de movimiento, temática y colores buscas? (Ej. cortes rápidos, humo, glitch, explosión...)</label>
+                                <textarea name="trans_estilo" data-label="Estilo de movimiento y colores" rows="2" placeholder="Ej: Barrido dinámico con estilo graffiti/urbano en morado, negro y amarillo..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Deseas incluir efectos de sonido (SFX) si tu paquete o cotización lo contempla?</label>
+                                <input type="text" name="trans_sfx" data-label="Preferencia de sonido en transición" placeholder="Ej: Sí, con efecto de impacto/whoosh / No, sin sonido">
+                            </div>
+                        </div>
+
+                        <!-- 1.7 BANNER -->
+                        <div class="bloque-preguntas" data-cat-block="st-banner" style="display:none;">
+                            <h4>🖼️ Banner de Canal / Redes</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Para qué plataforma(s) es el banner y qué estilo buscas (gráfico, fotomontaje o ilustrado)?</label>
+                                <input type="text" name="banner_plataforma_libre" data-label="Plataforma y estilo del Banner" placeholder="Ej: YouTube y Twitch - Estilo gráfico con fotomontaje">
+                            </div>
+                            <div class="form-group solo-paquete">
+                                <label>¿Para qué plataforma(s) necesitas optimizar este banner? (Twitch, YouTube, Kick, X...)</label>
+                                <input type="text" name="banner_plataforma_paquete" data-label="Plataforma(s) del Banner" placeholder="Ej: YouTube (o Twitch y X si tu paquete incluye varias plataformas)">
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué textos exactos deben aparecer? (Nombre principal, eslogan, horario de stream, redes)</label>
+                                <textarea name="banner_textos" data-label="Textos y redes del Banner" rows="2" placeholder="Ej: 'GODA DESIGNS' - 'Directos Lunes a Viernes' - IG/X: @godagfx"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Cuál es la temática, elementos visuales que quieres incluir y colores preferidos?</label>
+                                <input type="text" name="banner_tema" data-label="Temática y colores del Banner" placeholder="Ej: Arte urbano, mi personaje a un lado, tonos morado oscuro y dorado">
+                            </div>
+                        </div>
+
+                        <!-- 1.8 ESCENAS -->
+                        <div class="bloque-preguntas" data-cat-block="st-escenas" style="display:none;">
+                            <h4>🎬 Escenas de Stream</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Qué escenas necesitas exactamente y las quieres animadas o estáticas?</label>
+                                <input type="text" name="escenas_lista_libre" data-label="Escenas solicitadas" placeholder="Ej: Comenzando, Pausa, Finalizando y Offline (animadas)">
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué textos, mensajes o espacios (chat, cámara, redes) debe tener cada escena?</label>
+                                <textarea name="escenas_textos" data-label="Textos y distribución en escenas" rows="2" placeholder="Ej: 'Ya comenzamos', 'Volvemos en breve' con recuadro para chat y mis redes"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Cuál es la temática, ambiente y paleta de colores del stream?</label>
+                                <input type="text" name="escenas_tema" data-label="Temática y colores de las escenas" placeholder="Ej: Habitación gamer nocturna / estética anime con luces moradas">
+                            </div>
+                        </div>
+
+                        <!-- 2.1 EMOTES -->
+                        <div class="bloque-preguntas" data-cat-block="emo-pack" style="display:none;">
+                            <h4>👾 Emotes</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Cuántos emotes necesitas en total y cuántos serían animados vs. estáticos?</label>
+                                <input type="text" name="emotes_cantidad" data-label="Cantidad de emotes (estáticos/animados)" placeholder="Ej: 5 emotes (3 estáticos y 2 animados)">
+                            </div>
+                            <div class="form-group">
+                                <label>Describe el personaje/mascota base y la emoción, pose o texto corto de cada emote:</label>
+                                <textarea name="emotes_concepto" data-label="Concepto y expresiones de los emotes" rows="3" placeholder="Ej: Basado en mi avatar: 1. Riendo, 2. Rage/enojado, 3. Cartel 'GG', 4. Saludando, 5. Tomando café..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué estilo visual y colores predominantes prefieres?</label>
+                                <input type="text" name="emotes_estilo" data-label="Estilo y colores de emotes" placeholder="Ej: Estilo chibi expresivo con líneas limpias y tonos vibrantes">
+                            </div>
+                        </div>
+
+                        <!-- 2.2 INSIGNIAS / BADGES -->
+                        <div class="bloque-preguntas" data-cat-block="emo-badges" style="display:none;">
+                            <h4>🏅 Insignias / Badges</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Cuántas insignias necesitas (para suscriptores, bits o rangos)?</label>
+                                <input type="text" name="badges_cantidad" data-label="Cantidad de insignias" placeholder="Ej: 6 insignias progresivas (1, 2, 3, 6, 9 y 12 meses)">
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué objeto, símbolo o temática quieres y cómo debe evolucionar entre niveles?</label>
+                                <textarea name="badges_idea" data-label="Temática y evolución de insignias" rows="2" placeholder="Ej: Una corona o gema que va cambiando de color y ganando brillo/detalles según los meses"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Paleta de colores o materiales deseados (bronce, plata, oro, neón, etc.):</label>
+                                <input type="text" name="badges_colores" data-label="Colores/materiales de insignias" placeholder="Ej: De bronce a oro y diamante morado">
+                            </div>
+                        </div>
+
+                        <!-- 2.3 STICKERS -->
+                        <div class="bloque-preguntas" data-cat-block="emo-stickerss" style="display:none;">
+                            <h4>🏷️ Stickers</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Cuántos stickers necesitas y qué uso principal tendrán (impresión, empaques, merch o uso digital)?</label>
+                                <input type="text" name="stickers_cantidad" data-label="Cantidad y uso de stickers" placeholder="Ej: 10 stickers troquelados para imprimir y regalar en envíos">
+                            </div>
+                            <div class="form-group solo-paquete">
+                                <label>¿Los usarás principalmente para impresión física/merchandising o también para uso digital?</label>
+                                <input type="text" name="stickers_uso_paquete" data-label="Uso de los stickers" placeholder="Ej: Impresión en vinilo / empaques y compartir en redes">
+                            </div>
+                            <div class="form-group">
+                                <label>Describe las ideas, personajes, íconos o frases cortas que debe llevar cada sticker:</label>
+                                <textarea name="stickers_concepto" data-label="Ideas, personajes y frases de stickers" rows="3" placeholder="Ej: Mascota de la marca en varias poses, frases como 'Hecho con amor', íconos urbanos..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué estilo visual, colores y tipo de borde/forma prefieres? (Borde blanco troquelado, circular, libre...)</label>
+                                <input type="text" name="stickers_estilo" data-label="Estilo, colores y forma de stickers" placeholder="Ej: Estilo ilustración urbana con borde blanco grueso listo para corte">
+                            </div>
+                        </div>
+
+                        <!-- 3.1 RETRATOS / AVATAR -->
+                        <div class="bloque-preguntas" data-cat-block="ilu-chibi" style="display:none;">
+                            <h4>🎨 Retrato / Avatar</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Cuántos personajes incluye y qué plano buscas (busto, medio cuerpo o cuerpo completo)?</label>
+                                <input type="text" name="retrato_plano" data-label="Personajes y plano del retrato" placeholder="Ej: 1 personaje medio cuerpo / 2 personas en busto">
+                            </div>
+                            <div class="form-group">
+                                <label>Describe a la(s) persona(s) o personaje, pose, expresión, ropa y accesorios:</label>
+                                <textarea name="retrato_descripcion" data-label="Descripción del personaje y pose" rows="2" placeholder="Ej: Basado en foto de referencia, con chaqueta urbana negra y audífonos..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué estilo artístico, fondo y medidas/formato necesitas? (Foto de perfil 1:1, cuadro, fondo plano o escenario)</label>
+                                <input type="text" name="retrato_fondo" data-label="Estilo, fondo y formato del retrato" placeholder="Ej: Estilo anime/urbano con fondo degradado morado, formato 1:1 alta calidad">
+                            </div>
+                        </div>
+
+                        <!-- 3.2 COVER ART -->
+                        <div class="bloque-preguntas" data-cat-block="ilu-full" style="display:none;">
+                            <h4>💿 Cover Art</h4>
+                            <div class="form-group">
+                                <label>Nombre exacto del artista y título de la canción, EP o álbum:</label>
+                                <input type="text" name="cover_textos" data-label="Artista y título en Cover Art" placeholder="Ej: Artista: 'Kairo' — Canción: 'Noches de Neón'">
+                            </div>
+                            <div class="form-group">
+                                <label>Describe el concepto visual, atmósfera, personajes o elementos de la escena:</label>
+                                <textarea name="cover_concepto" data-label="Concepto y escena del Cover Art" rows="2" placeholder="Ej: Escena nocturna en la ciudad bajo la lluvia con estética retro/urbana..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué técnica/estilo prefieres (ilustración, fotomontaje o mixto) y qué paleta de colores?</label>
+                                <input type="text" name="cover_estilo" data-label="Técnica y colores del Cover Art" placeholder="Ej: Ilustración detallada en tonos azul oscuro, magenta y amarillo">
+                            </div>
+                        </div>
+
+                        <!-- 3.3 PERSONAJE CORPORATIVO / MASCOTA -->
+                        <div class="bloque-preguntas" data-cat-block="ilu-corporativo" style="display:none;">
+                            <h4>🦁 Personaje Corporativo / Mascota</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Cuántas poses o expresiones diferentes necesitas para tu mascota?</label>
+                                <input type="text" name="mascota_poses" data-label="Cantidad de poses de la mascota" placeholder="Ej: 1 pose principal + 2 expresiones adicionales">
+                            </div>
+                            <div class="form-group">
+                                <label>¿De qué trata tu marca/negocio y qué personalidad o rasgos debe tener el personaje?</label>
+                                <textarea name="mascota_concepto" data-label="Marca y concepto de la mascota" rows="2" placeholder="Ej: Marca de café artesanal; un personaje amigable, energético y moderno..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué colores de tu marca, vestimenta o accesorios debe llevar?</label>
+                                <input type="text" name="mascota_colores" data-label="Colores y detalles de la mascota" placeholder="Ej: Delantal negro, detalles dorados y taza en mano">
+                            </div>
+                        </div>
+
+                        <!-- 4.1 DISEÑO DE LOGO -->
+                        <div class="bloque-preguntas" data-cat-block="logo-mascott" style="display:none;">
+                            <h4>⚡ Diseño de Logo / Identidad</h4>
+                            <div class="form-group">
+                                <label>Nombre exacto de la marca o canal y eslogan (si lleva):</label>
+                                <input type="text" name="logo_nombre" data-label="Nombre de marca y eslogan" placeholder="Ej: 'Axia Studio' — Eslogan: 'Diseño sin límites'">
+                            </div>
+                            <div class="form-group">
+                                <label>¿A qué se dedica tu marca/proyecto y qué tipo de logo imaginas? (Tipográfico, isotipo, mascota, monograma...)</label>
+                                <textarea name="logo_concepto" data-label="Rubro y tipo de logo" rows="2" placeholder="Ej: Marca de ropa urbana; busco un logo con símbolo fuerte y tipografía con carácter..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué colores prefieres (o deseas evitar) y dónde lo usarás principalmente? (Redes, stream, impresión, empaques)</label>
+                                <input type="text" name="logo_colores" data-label="Colores y uso del logo" placeholder="Ej: Morado, negro y blanco (evitar verde). Uso en redes, web y estampados">
+                            </div>
+                        </div>
+
+                        <!-- 4.2 ANIMACIÓN DE LOGO -->
+                        <div class="bloque-preguntas" data-cat-block="logo-minimal" style="display:none;">
+                            <h4>🎞️ Animación de Logo</h4>
+                            <div class="form-group">
+                                <label>¿Ya cuentas con tu logo en archivo editable o alta calidad (AI, SVG, PNG transparente)?</label>
+                                <input type="text" name="animlogo_archivo" data-label="Estado del archivo del logo" placeholder="Ej: Sí, lo tengo en vector (.AI/.SVG) y PNG transparente">
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué tipo de movimiento, ritmo o efectos imaginas para la entrada y salida?</label>
+                                <textarea name="animlogo_idea" data-label="Estilo de animación del logo" rows="2" placeholder="Ej: Aparición dinámica con trazos de luz, brillo metálico y salida limpia..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué formato necesitas (horizontal 16:9, vertical 9:16 o ambos) y deseas efectos de sonido?</label>
+                                <input type="text" name="animlogo_formato" data-label="Formato y sonido de animación de logo" placeholder="Ej: Horizontal con fondo transparente + versión vertical para Reels, con SFX">
+                            </div>
+                        </div>
+
+                        <!-- 5.1 PACK DE POSTS -->
+                        <div class="bloque-preguntas" data-cat-block="sm-post" style="display:none;">
+                            <h4>📱 Pack de Posts para Redes</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Cuántas piezas necesitas y para qué redes/formatos? (Feed 4:5, Stories 9:16, carrusel, flyer...)</label>
+                                <input type="text" name="posts_cantidad" data-label="Cantidad y formatos de posts" placeholder="Ej: 10 posts para Instagram Feed + 4 adaptaciones a Stories">
+                            </div>
+                            <div class="form-group">
+                                <label>¿Cuál es el objetivo de las publicaciones y qué textos, ofertas o información deben llevar?</label>
+                                <textarea name="posts_contenido" data-label="Objetivo y textos de los posts" rows="2" placeholder="Ej: Lanzamiento de productos, promociones, horarios y llamados a la acción..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Ya tienes identidad visual (logo, paleta de colores, tipografías) o necesitas propuesta visual?</label>
+                                <input type="text" name="posts_identidad" data-label="Identidad visual para posts" placeholder="Ej: Ya tengo logo y colores (morado y amarillo), quiero mantener esa línea">
+                            </div>
+                        </div>
+
+                        <!-- 5.2 EDICIÓN DE VIDEO -->
+                        <div class="bloque-preguntas" data-cat-block="sm-banners" style="display:none;">
+                            <h4>🎥 Edición de Video</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿Cuántos videos necesitas editar, de qué duración aproximada y en qué formato (9:16 vertical o 16:9 horizontal)?</label>
+                                <input type="text" name="video_cantidad" data-label="Cantidad, duración y formato de video" placeholder="Ej: 10 videos verticales de hasta 60s para Reels/TikTok">
+                            </div>
+                            <div class="form-group">
+                                <label>¿De qué trata tu contenido y qué ritmo/estilo de edición buscas? (Dinámico con subtítulos, informativo, gaming, vlog...)</label>
+                                <textarea name="video_estilo" data-label="Temática y estilo de edición" rows="2" placeholder="Ej: Clips dinámicos con cortes rápidos, subtítulos llamativos, zooms y efectos de sonido..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Ya tienes el material grabado listo para enviar (Drive/WeTransfer) y deseas incluir miniaturas/portadas?</label>
+                                <input type="text" name="video_material" data-label="Material base y portadas" placeholder="Ej: Sí, tengo los crudos en Google Drive y quiero portada para cada video">
+                            </div>
+                        </div>
+
+                        <!-- 6. TARJETA / DIGITAL -->
+                        <div class="bloque-preguntas" data-cat-block="brand-full" style="display:none;">
+                            <h4>💳 Tarjeta de Presentación / Digital</h4>
+                            <div class="form-group solo-libre">
+                                <label>¿La necesitas solo para impresión física, versión digital interactiva o ambas?</label>
+                                <input type="text" name="tarjeta_modalidad" data-label="Modalidad de tarjeta" placeholder="Ej: Tarjeta física a doble cara + versión digital con QR y enlaces">
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué datos, enlaces o botones debe incluir? (Nombre, cargo, teléfono/WhatsApp, correo, redes, ubicación, QR)</label>
+                                <textarea name="tarjeta_datos" data-label="Datos y enlaces de la tarjeta" rows="2" placeholder="Ej: Rodrigo Daniel - Diseñador Gráfico, WhatsApp, Instagram, Behance, Correo y QR al portafolio..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Ya tienes logo y colores de marca definidos, o qué estilo visual prefieres?</label>
+                                <input type="text" name="tarjeta_estilo" data-label="Estilo y colores de la tarjeta" placeholder="Ej: Ya tengo logo; estilo moderno oscuro con acentos amarillos">
+                            </div>
+                        </div>
+
+                        <!-- 7. OTROS / PROYECTO PERSONALIZADO -->
+                        <div class="bloque-preguntas" data-cat-block="otros" style="display:none;">
+                            <h4>✨ Proyecto Personalizado</h4>
+                            <div class="form-group">
+                                <label>¿Qué tipo de diseño o proyecto necesitas exactamente?</label>
+                                <input type="text" name="otros_tipo" data-label="Tipo de proyecto" placeholder="Ej: Miniaturas para YouTube, diseño para camiseta/merch, flyer impreso, menú...">
+                            </div>
+                            <div class="form-group">
+                                <label>Describe tu idea, medidas o formato que necesitas y cantidad de piezas:</label>
+                                <textarea name="otros_descripcion" data-label="Descripción, medidas y cantidad" rows="3" placeholder="Cuéntame todos los detalles posibles para entender bien qué buscas..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>¿Qué estilo visual, colores o textos debe llevar?</label>
+                                <input type="text" name="otros_estilo" data-label="Estilo, colores y textos" placeholder="Ej: Estilo urbano/graffiti, colores negro y amarillo, texto principal...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions between">
+                        <button type="button" class="btn-modal-sec" id="btnPrev2">&larr; Atrás</button>
+                        <button type="button" class="btn btn-purple-lg" id="btnNext2">Siguiente &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- PASO 3: REFERENCIAS, TIEMPO, PRESUPUESTO Y CONTACTO -->
+                <div class="cotizacion-step" data-step="3">
+                    <p class="step-title">Tiempos, presupuesto y contacto</p>
+
+                    <div class="preguntas-scroll">
+                        <div class="form-group">
+                            <label>¿Tienes referencias visuales o enlaces de ejemplo?</label>
+                            <input type="text" name="referencias" placeholder="Pega enlaces (Drive/Pinterest) o escribe 'Confío en tu propuesta'">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>¿Para cuándo lo necesitas?</label>
+                                <select name="tiempo">
+                                    <option value="Urgente / Esta semana">Urgente / Esta semana</option>
+                                    <option value="En 1 - 2 semanas" selected>En 1 – 2 semanas</option>
+                                    <option value="En un mes">En un mes</option>
+                                    <option value="Sin fecha fija">Sin fecha fija</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" id="grupoPresupuestoEstimado">
+                                <label>Presupuesto estimado (USD)</label>
+                                <select name="presupuesto">
+                                    <option value="Aún no tengo presupuesto definido">No definido (quiero cotizar)</option>
+                                    <option value="$20 - $50 USD">$20 – $50 USD</option>
+                                    <option value="$50 - $120 USD">$50 – $120 USD</option>
+                                    <option value="$120 - $250 USD">$120 – $250 USD</option>
+                                    <option value="Más de $250 USD">Más de $250 USD</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" id="grupoExtrasPaquete" style="display:none;">
+                                <label>¿Quieres agregar algún extra o ajuste? (Opcional)</label>
+                                <input type="text" name="extras_paquete" placeholder="Ej: Ninguno, o agregar 1 alerta extra / entrega rápida">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tu nombre o apodo *</label>
+                                <input type="text" name="cliente_nombre" required placeholder="Ej: Alex / @alexstream">
+                            </div>
+                            <div class="form-group">
+                                <label>¿Por dónde te envío la cotización? *</label>
+                                <input type="text" name="cliente_contacto" required placeholder="WhatsApp, Discord o Correo">
+                            </div>
+                        </div>
+
+                        <div class="nota-anticipo">
+                            ℹ️ <strong style="font-weight: 600;">Nota:</strong> Todos los trabajos se entregan en formato digital. Al confirmar un proyecto personalizado, se solicita un <strong style="font-weight: 600;">50% de anticipo</strong> para iniciar.
+                        </div>
+                    </div>
+
+                    <div class="modal-actions between">
+                        <button type="button" class="btn-modal-sec" id="btnPrev3">&larr; Atrás</button>
+                        <button type="submit" class="btn btn-purple-lg">Enviar solicitud</button>
+                    </div>
+                </div>
+
+                <!-- PASO 4: CONFIRMACIÓN FINAL -->
+                <div class="cotizacion-step" data-step="4">
+                    <div class="confirmacion-box">
+                        <div class="check-icon">✓</div>
+                        <h3>¡Listo! Solicitud preparada</h3>
+                        <p>Recibí los detalles de tu solicitud. Revisaré todo y te enviaré tu cotización lo antes posible por el medio que elegiste.</p>
+                        <button type="button" class="btn btn-purple-lg" id="btnCerrarFinal">Volver al portafolio</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- INTERACTIVIDAD CON JAVASCRIPT VANILLA -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const navItems = document.querySelectorAll('.nav-links a');
+        navItems.forEach(item => {
+            item.addEventListener('touchstart', function() {
+                this.classList.add('pressed');
+            }, { passive: true });
+
+            item.addEventListener('touchend', function() {
+                setTimeout(() => {
+                    this.classList.remove('pressed');
+                }, 150);
+            });
+
+            item.addEventListener('touchcancel', function() {
+                this.classList.remove('pressed');
+            });
+        });
+
+        const navLinks = document.getElementById('navLinks');
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+
+        if (hamburgerBtn && navLinks) {
+            hamburgerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                navLinks.classList.toggle('active');
+                hamburgerBtn.classList.toggle('active');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (navLinks.classList.contains('active')) {
+                    if (!navLinks.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+                        navLinks.classList.remove('active');
+                        hamburgerBtn.classList.remove('active');
+                    }
+                }
+            });
+
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    hamburgerBtn.classList.remove('active');
+                });
+            });
+        }
+
+        const faqHeaders = document.querySelectorAll('.accordion-item .accordion-header');
+        faqHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const currentItem = header.parentElement;
+                document.querySelectorAll('.accordion-item').forEach(item => {
+                    if (item !== currentItem) {
+                        item.classList.remove('open');
+                        const otherIcon = item.querySelector('.icon');
+                        if (otherIcon) otherIcon.textContent = '+';
+                    }
+                });
+                const isOpen = currentItem.classList.toggle('open');
+                const icon = header.querySelector('.icon');
+                if (icon) {
+                    icon.textContent = isOpen ? '−' : '+';
+                }
+            });
+        });
+
+        const accordionItems = document.querySelectorAll('.precio-accordion-item');
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            const icon = item.querySelector('.accordion-icon');
+
+            header.addEventListener('click', () => {
+                const isOpen = item.classList.contains('active');
+                accordionItems.forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                    const otherIcon = otherItem.querySelector('.accordion-icon');
+                    if (otherIcon) otherIcon.textContent = '+';
+                });
+                if (!isOpen) {
+                    item.classList.add('active');
+                    if (icon) icon.textContent = '-';
+                }
+            });
+        });
+
+        const subcatButtons = document.querySelectorAll('.subcat-btn');
+        subcatButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const parentContent = btn.closest('.accordion-content');
+                const targetId = btn.getAttribute('data-target');
+
+                parentContent.querySelectorAll('.subcat-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                parentContent.querySelectorAll('.pricing-cards-group').forEach(group => {
+                    group.classList.remove('active');
+                });
+
+                const activeGroup = parentContent.querySelector(`#${targetId}`);
+                if (activeGroup) {
+                    activeGroup.classList.add('active');
+                }
+            });
+        });
+
+        document.querySelectorAll('.btn-card').forEach(boton => {
+            boton.addEventListener('click', function(e) {
+                const indice = this.getAttribute('data-acordeon');
+                if (indice !== null) {
+                    e.preventDefault();
+                    const itemsAcordeon = document.querySelectorAll('.precio-accordion-item');
+                    const itemObjetivo = itemsAcordeon[indice];
+                    if (itemObjetivo) {
+                        const header = itemObjetivo.querySelector('.accordion-header');
+                        if (!itemObjetivo.classList.contains('active')) {
+                            header.click();
+                        }
+                        itemObjetivo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        const tuNumeroWhatsApp = "573016864424"; // <-- REEMPLAZA CON TU NÚMERO REAL (ej. 573001234567)
+
+        const modalCot = document.getElementById('modalCotizacion');
+        const btnAbrirCot = document.getElementById('abrirModalCotizacion');
+        const btnCerrarCot = document.getElementById('cerrarModalCotizacion');
+        const btnCerrarFinal = document.getElementById('btnCerrarFinal');
+        const formCot = document.getElementById('formCotizacion');
+
+        const modalTituloPrincipal = document.getElementById('modalTituloPrincipal');
+        const subtituloPaso2 = document.getElementById('subtituloPaso2');
+        const bannerPaqueteElegido = document.getElementById('bannerPaqueteElegido');
+        const textoPaqueteElegido = document.getElementById('textoPaqueteElegido');
+        const precioPaqueteElegido = document.getElementById('precioPaqueteElegido');
+        const grupoPresupuestoEstimado = document.getElementById('grupoPresupuestoEstimado');
+        const grupoExtrasPaquete = document.getElementById('grupoExtrasPaquete');
+        const btnPrev2 = document.getElementById('btnPrev2');
+
+        const steps = document.querySelectorAll('.cotizacion-step');
+        const stepIndicator = document.getElementById('stepIndicator');
+        const progressFill = document.getElementById('progressFill');
+
+        let paqueteSeleccionado = "";
+        let precioBasePaquete = "";
+        let esModoPaquete = false;
+
+        const defaultBloquesPorCategoria = {
+            stream: ['st-pack'],
+            emotes: ['emo-pack'],
+            ilustracion: ['ilu-chibi'],
+            logo: ['logo-mascott'],
+            social: ['sm-post'],
+            otros: ['otros']
+        };
+
+        function actualizarDesplegableCategoria(catValue) {
+            const wrapper = document.querySelector(`.cat-card-wrapper[data-cat-wrapper="${catValue}"]`);
+            if (!wrapper) return;
+            const chkCat = wrapper.querySelector('input[name="categoria"]');
+            const panel = wrapper.querySelector('.subservicios-desplegable');
+            const subchks = wrapper.querySelectorAll('input[name="subservicio"]');
+
+            const isChecked = chkCat ? chkCat.checked : false;
+            if (panel) {
+                panel.classList.toggle('open', isChecked);
+            }
+            if (!isChecked) {
+                subchks.forEach(sc => { sc.checked = false; });
+                wrapper.classList.remove('has-selection');
+            } else {
+                const anySub = Array.from(subchks).some(sc => sc.checked);
+                wrapper.classList.toggle('has-selection', anySub);
+            }
+        }
+
+        function resetearDesplegables() {
+            document.querySelectorAll('.cat-card-wrapper').forEach(wrapper => {
+                wrapper.classList.remove('has-selection');
+                const panel = wrapper.querySelector('.subservicios-desplegable');
+                if (panel) panel.classList.remove('open');
+                wrapper.querySelectorAll('input[name="subservicio"]').forEach(sc => { sc.checked = false; });
+            });
+        }
+
+        document.querySelectorAll('input[name="categoria"]').forEach(chk => {
+            chk.addEventListener('change', () => actualizarDesplegableCategoria(chk.value));
+        });
+
+        document.querySelectorAll('input[name="subservicio"]').forEach(subchk => {
+            subchk.addEventListener('change', () => {
+                const parentCat = subchk.getAttribute('data-parent');
+                const wrapper = document.querySelector(`.cat-card-wrapper[data-cat-wrapper="${parentCat}"]`);
+                if (!wrapper) return;
+                const anyChecked = Array.from(wrapper.querySelectorAll('input[name="subservicio"]')).some(s => s.checked);
+                wrapper.classList.toggle('has-selection', anyChecked);
+            });
+        });
+
+        function actualizarVisibilidadCamposPorModo(modoPaquete) {
+            document.querySelectorAll('.solo-libre').forEach(el => {
+                el.style.display = modoPaquete ? 'none' : 'block';
+            });
+            document.querySelectorAll('.solo-paquete').forEach(el => {
+                el.style.display = modoPaquete ? 'block' : 'none';
+            });
+        }
+
+        function mostrarPaso(numPaso) {
+            steps.forEach(s => s.classList.remove('active'));
+            const pasoActivo = document.querySelector(`.cotizacion-step[data-step="${numPaso}"]`);
+            if (pasoActivo) pasoActivo.classList.add('active');
+
+            if (esModoPaquete) {
+                if (numPaso === 2) {
+                    stepIndicator.textContent = "Paso 1 de 2";
+                    progressFill.style.width = "50%";
+                } else if (numPaso === 3) {
+                    stepIndicator.textContent = "Paso 2 de 2";
+                    progressFill.style.width = "100%";
+                } else {
+                    stepIndicator.textContent = "¡Completado!";
+                    progressFill.style.width = "100%";
+                }
+            } else {
+                if (numPaso <= 3) {
+                    stepIndicator.textContent = `Paso ${numPaso} de 3`;
+                    progressFill.style.width = `${(numPaso / 3) * 100}%`;
+                } else {
+                    stepIndicator.textContent = "¡Completado!";
+                    progressFill.style.width = "100%";
+                }
+            }
+        }
+
+        // Botones "Elegir Paquete" en la sección #precios
+        document.querySelectorAll('.pricing-card .btn-pink-sm').forEach(btnElegir => {
+            btnElegir.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (!modalCot || !formCot) return;
+
+                const card = this.closest('.pricing-card');
+                const acordeonItem = this.closest('.precio-accordion-item');
+                const grupoActivo = this.closest('.pricing-cards-group');
+
+                const categoriaTexto = acordeonItem ? acordeonItem.querySelector('.accordion-title')?.textContent.trim() : '';
+                const subcategoriaId = grupoActivo ? grupoActivo.id : 'otros';
+                const subcategoriaTexto = grupoActivo
+                    ? acordeonItem.querySelector(`.subcat-btn[data-target="${subcategoriaId}"]`)?.textContent.trim()
+                    : '';
+                const nombrePaquete = card ? card.querySelector('h3')?.textContent.trim() : '';
+                const precioTexto = card ? card.querySelector('.card-price')?.textContent.replace(/\s+/g, ' ').trim() : '';
+
+                const tituloCompleto = `${categoriaTexto}${subcategoriaTexto && subcategoriaTexto !== categoriaTexto ? ' / ' + subcategoriaTexto : ''} — Paquete ${nombrePaquete}`;
+                paqueteSeleccionado = `${tituloCompleto} (${precioTexto})`;
+                precioBasePaquete = precioTexto;
+                esModoPaquete = true;
+
+                formCot.reset();
+                resetearDesplegables();
+                document.querySelectorAll('input[name="categoria"]').forEach(chk => chk.checked = false);
+
+                modalTituloPrincipal.textContent = "Briefing del Paquete";
+                subtituloPaso2.textContent = "Completa los detalles de tu paquete para iniciar el diseño:";
+                textoPaqueteElegido.textContent = tituloCompleto;
+                precioPaqueteElegido.textContent = `Base: ${precioTexto}`;
+                bannerPaqueteElegido.classList.add('active');
+
+                grupoPresupuestoEstimado.style.display = 'none';
+                grupoExtrasPaquete.style.display = 'block';
+                btnPrev2.style.display = 'none';
+
+                actualizarVisibilidadCamposPorModo(true);
+
+                document.querySelectorAll('.bloque-preguntas').forEach(b => b.style.display = 'none');
+                const bloque = document.querySelector(`.bloque-preguntas[data-cat-block="${subcategoriaId}"]`)
+                            || document.querySelector('.bloque-preguntas[data-cat-block="otros"]');
+                if (bloque) bloque.style.display = 'block';
+
+                mostrarPaso(2);
+                modalCot.classList.add('active');
+            });
+        });
+
+        // Botón "Solicitar cotización" en la sección #contacto
+        if (btnAbrirCot && modalCot) {
+            btnAbrirCot.addEventListener('click', () => {
+                paqueteSeleccionado = "";
+                precioBasePaquete = "";
+                esModoPaquete = false;
+                formCot.reset();
+                resetearDesplegables();
+
+                modalTituloPrincipal.textContent = "Solicitar Cotización";
+                subtituloPaso2.textContent = "Responde solo lo que aplique a lo que elegiste:";
+                bannerPaqueteElegido.classList.remove('active');
+                grupoPresupuestoEstimado.style.display = 'block';
+                grupoExtrasPaquete.style.display = 'none';
+                btnPrev2.style.display = 'inline-block';
+
+                actualizarVisibilidadCamposPorModo(false);
+
+                mostrarPaso(1);
+                modalCot.classList.add('active');
+            });
+
+            [btnCerrarCot, btnCerrarFinal].forEach(btn => {
+                if (btn) btn.addEventListener('click', () => modalCot.classList.remove('active'));
+            });
+
+            modalCot.addEventListener('click', (e) => {
+                if (e.target === modalCot) modalCot.classList.remove('active');
+            });
+
+            document.getElementById('btnNext1').addEventListener('click', () => {
+                const seleccionadas = Array.from(document.querySelectorAll('input[name="categoria"]:checked'));
+                if (seleccionadas.length === 0) {
+                    alert("Por favor, selecciona al menos una categoría para continuar.");
+                    return;
+                }
+
+                const bloquesAActivar = new Set();
+                seleccionadas.forEach(chk => {
+                    const catVal = chk.value;
+                    const subsMarcados = Array.from(
+                        document.querySelectorAll(`input[name="subservicio"][data-parent="${catVal}"]:checked`)
+                    );
+                    if (subsMarcados.length > 0) {
+                        subsMarcados.forEach(sc => bloquesAActivar.add(sc.value));
+                    } else {
+                        const defaults = defaultBloquesPorCategoria[catVal] || ['otros'];
+                        defaults.forEach(defId => bloquesAActivar.add(defId));
+                    }
+                });
+
+                document.querySelectorAll('.bloque-preguntas').forEach(b => b.style.display = 'none');
+                bloquesAActivar.forEach(blockId => {
+                    const bloque = document.querySelector(`.bloque-preguntas[data-cat-block="${blockId}"]`);
+                    if (bloque) bloque.style.display = 'block';
+                });
+
+                mostrarPaso(2);
+            });
+
+            btnPrev2.addEventListener('click', () => mostrarPaso(1));
+            document.getElementById('btnNext2').addEventListener('click', () => mostrarPaso(3));
+            document.getElementById('btnPrev3').addEventListener('click', () => mostrarPaso(2));
+
+            formCot.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const data = new FormData(formCot);
+                const cats = Array.from(document.querySelectorAll('input[name="categoria"]:checked'))
+                                  .map(c => c.getAttribute('data-label')).join(', ');
+                const subs = Array.from(document.querySelectorAll('input[name="subservicio"]:checked'))
+                                  .map(s => s.getAttribute('data-label')).join(', ');
+
+                let resumen = paqueteSeleccionado
+                    ? `Hola Goda, quiero encargar este paquete:\n\n`
+                    : `Hola Goda, quiero solicitar una cotización personalizada:\n\n`;
+
+                if (paqueteSeleccionado) {
+                    resumen += `*Paquete elegido:* ${paqueteSeleccionado}\n`;
+                    resumen += `*Precio base del paquete:* ${precioBasePaquete}\n`;
+                    const extras = data.get('extras_paquete');
+                    if (extras && extras.trim() !== "") {
+                        resumen += `*Extras o ajustes solicitados:* ${extras.trim()}\n`;
+                    }
+                } else {
+                    if (cats) resumen += `*Categorías:* ${cats}\n`;
+                    if (subs) resumen += `*Servicios específicos:* ${subs}\n`;
+                    resumen += `*Presupuesto estimado:* ${data.get('presupuesto')}\n`;
+                }
+
+                resumen += `*Cliente:* ${data.get('cliente_nombre')}\n`;
+                resumen += `*Contacto preferido:* ${data.get('cliente_contacto')}\n`;
+                resumen += `*Plazo deseado:* ${data.get('tiempo')}\n`;
+                if (data.get('referencias')) resumen += `*Referencias:* ${data.get('referencias')}\n`;
+
+                resumen += `\n*Detalles del briefing:*\n`;
+                const ignorar = ['categoria', 'subservicio', 'cliente_nombre', 'cliente_contacto', 'tiempo', 'presupuesto', 'extras_paquete', 'referencias'];
+                for (let [clave, valor] of data.entries()) {
+                    if (valor.trim() !== "" && !ignorar.includes(clave)) {
+                        const campo = formCot.querySelector(`[name="${clave}"]`);
+                        const etiquetaLegible = campo?.getAttribute('data-label') || clave.replace(/_/g, ' ');
+                        resumen += `- *${etiquetaLegible}:* ${valor.trim()}\n`;
+                    }
+                }
+
+                const urlWa = `https://wa.me/${tuNumeroWhatsApp}?text=${encodeURIComponent(resumen)}`;
+                window.open(urlWa, '_blank');
+
+                mostrarPaso(4);
+            });
+        }
+    });
+    </script>
+</body>
+</html>
